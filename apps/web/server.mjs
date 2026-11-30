@@ -8,14 +8,16 @@
  * (`public, max-age=14400`).
  *
  * Setting Cache-Control before the handler runs prevents `send` from writing
- * `max-age=0` (`send` only sets the header when absent). HTML, `/pdf/*`,
- * manifests, and text files are left alone.
+ * `max-age=0` (`send` only sets the header when absent). HTML, manifests,
+ * and text files are left alone. `/pdf/*` and other long-lived static files
+ * get a week-long browser TTL (not immutable — filenames are not hashed).
  */
 process.env.ASTRO_NODE_AUTOSTART = "disabled";
 
 import http from "node:http";
 
 const LONG_LIVED_STATIC = /\.(?:svg|png|webp|jpe?g|ico|woff2)$/i;
+const WEEK_CACHE = "public, max-age=604800, stale-while-revalidate=86400";
 
 /** @param {string} pathname */
 function cacheControlForPath(pathname) {
@@ -23,10 +25,10 @@ function cacheControlForPath(pathname) {
     return "public, max-age=31536000, immutable";
   }
   if (pathname.startsWith("/pdf/")) {
-    return undefined;
+    return WEEK_CACHE;
   }
   if (LONG_LIVED_STATIC.test(pathname)) {
-    return "public, max-age=604800, stale-while-revalidate=86400";
+    return WEEK_CACHE;
   }
   return undefined;
 }
