@@ -162,7 +162,7 @@ export const projects: Project[] = [
   {
     name: "PICAPI",
     imageUrl: "/projects/picapi-2025.webp",
-    projectUrl: "https://picapi.janharkonen.fi",
+    githubUrl: "https://github.com/janharkonen/picapi",
     year: "2025",
     description:
       "API for manipulating images directly from URL parameters + platform to save own pictures in the cloud",
