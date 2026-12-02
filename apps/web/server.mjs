@@ -12,6 +12,7 @@
  * alone. `/sitemap.xml`, `/robots.txt`, and `/llms.txt` get a one-hour TTL
  * with stale-while-revalidate. `/pdf/*` and other long-lived static files get
  * a week-long browser TTL (not immutable — filenames are not hashed).
+ * `/images/*` is the same week TTL (migrated logos/screenshots; not hashed).
  */
 process.env.ASTRO_NODE_AUTOSTART = "disabled";
 
@@ -33,7 +34,7 @@ function cacheControlForPath(pathname) {
   ) {
     return HOUR_CACHE;
   }
-  if (pathname.startsWith("/pdf/")) {
+  if (pathname.startsWith("/pdf/") || pathname.startsWith("/images/")) {
     return WEEK_CACHE;
   }
   if (LONG_LIVED_STATIC.test(pathname)) {

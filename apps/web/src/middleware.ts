@@ -5,8 +5,7 @@ import { defineMiddleware } from "astro:middleware";
  * Enforcing CSP for every Astro response.
  *
  * Runtime origins (audited from pages/components + Logo usages + `dist`):
- * - img: self, data:, plus picapi.janharkonen.fi (Jan's image API used
- *   on the homepage / branded_items for some logos)
+ * - img: self + data: (all portfolio images are served from this origin)
  * - scripts: self only (processed page scripts are external /_astro/*.js
  *   via vite.build.assetsInlineLimit: 0; JSON-LD is a data block, not
  *   executed, so CSP does not need to allow it)
@@ -25,7 +24,7 @@ const CSP_BEFORE_STYLE_SRC = [
 ] as const;
 
 const CSP_AFTER_STYLE_SRC = [
-  "img-src 'self' data: https://picapi.janharkonen.fi",
+  "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
   "media-src 'self'",

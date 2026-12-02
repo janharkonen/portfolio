@@ -46,22 +46,22 @@ export const brandedItems = {
   POLYCON: {
     displayName: "Polycon Oy",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/fc39eaeb27044bec9290363ccc17e643.png",
+      "/images/polycon.png",
   },
   SEMANTUM: {
     displayName: "Semantum Oy",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/16655070d3ad450a85959f8bc7b8db2d.png?BG=110",
+      "/images/semantum.png",
   },
   AALTOSCI: {
     displayName: "Aalto University School of Science",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/86946a2d15ff4442b3c0e4b6a8b8d8c9.png?BG=75",
+      "/images/aalto-sci.png",
   },
   KAIST: {
     displayName: "Korea Advanced Institute of Science and Technology (KAIST)",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/c1eb00569d58459ca9360a859bbec303.png?BG=80",
+      "/images/kaist.png",
   },
   DELPHI: {
     displayName: "Delphi",
@@ -163,7 +163,7 @@ export const brandedItems = {
   PYQT4: {
     displayName: "PyQT 4",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/a48383689ac44f1395c566eccd92c181.png",
+      "/images/pyqt4.png",
   },
   TKINTER: {
     displayName: "Tkinter",
@@ -256,7 +256,7 @@ export const brandedItems = {
   GUNICORN: {
     displayName: "Gunicorn",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/3418d4bd32aa468d82f1f79ddd550945.png",
+      "/images/gunicorn.png",
   },
   LECHAT: {
     displayName: "Le Chat",
@@ -293,12 +293,12 @@ export const brandedItems = {
   REDISEARCH: {
     displayName: "RediSearch",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/5d58ee9c16804d3aa79751c103538ad3.svg",
+      "/images/redisearch.svg",
   },
   REDISJSON: {
     displayName: "RedisJSON",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/af0c169f9566447f9a2a594a45cb9659.svg",
+      "/images/redisjson.png",
   },
   RESEND: {
     displayName: "Resend",
@@ -331,12 +331,12 @@ export const brandedItems = {
   QUANTUMESPRESSO: {
     displayName: "Quantum ESPRESSO",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/6fdcfadd8969466fb28b638f0e93dcea.png",
+      "/images/quantum-espresso.png",
   },
   CASINO: {
     displayName: "CASINO",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/a0144212e48c4ed19ccafd451b3fc861.png",
+      "/images/casino.png",
   },
   CSCMAHTI: {
     displayName: "CSC Mahti",
@@ -389,7 +389,7 @@ export const brandedItems = {
   GIN: {
     displayName: "Gin",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/a693b744847e41b2b17ffdc158ec1e3c.png",
+      "/images/gin.png",
   },
   BASH: {
     displayName: "Bash",
@@ -406,22 +406,22 @@ export const brandedItems = {
   GITHUBACTIONS: {
     displayName: "GitHub Actions",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/370b9fb8d56e42a9a4f72492fbcfc704.png?BG=110",
+      "/images/github-actions.png",
   },
   ECR: {
     displayName: "ECR",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/9031b33d52594215927e9c58a466d1a1.svg",
+      "/images/ecr.svg",
   },
   APPRUNNER: {
     displayName: "App Runner",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/83aace0360c5473eaa54dfcd9f9951bf.svg",
+      "/images/app-runner.svg",
   },
   DOCKERHUB: {
     displayName: "DockerHub",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/2fc354a1812b4381a63781de7c10cdf2.png",
+      "/images/dockerhub.png",
   },
   AZURE: {
     displayName: "Azure",
@@ -430,7 +430,7 @@ export const brandedItems = {
   AZUREVM: {
     displayName: "Azure VM",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/0dca5e734fc2450496f547de7c832252.png",
+      "/images/azure-vm.png",
   },
   BUN: {
     displayName: "Bun",
@@ -447,12 +447,12 @@ export const brandedItems = {
   CADDY: {
     displayName: "Caddy",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/da62e98a682d41a6a30792b23832a827.png",
+      "/images/caddy.png",
   },
   WATCHTOWER: {
     displayName: "Watchtower",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/985e8889aea14e9ca10b9d8e43b1f238.png",
+      "/images/watchtower.png",
   },
   CLERK: {
     displayName: "Clerk",
@@ -477,7 +477,7 @@ export const brandedItems = {
   SPRINGBOOT: {
     displayName: "Spring Boot",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/3a7eff2c116746669a6f4bdd4f385c9b.png",
+      "/images/spring-boot.png",
   },
   GCP: {
     displayName: "Google Cloud",
@@ -494,12 +494,12 @@ export const brandedItems = {
   PANDACSS: {
     displayName: "Panda CSS",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/8521fa58d3564909b80b6e8bab3a5ba7.png",
+      "/images/panda-css.png",
   },
   UIKIT: {
     displayName: "UIKit",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/45d32c065c5145caa524d5c7313282ea.svg",
+      "/images/uikit.svg",
   },
   KEYCLOAK: {
     displayName: "Keycloak",
@@ -512,17 +512,17 @@ export const brandedItems = {
   PLAYWRIGHT: {
     displayName: "Playwright",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/0157135f48564e8f959640bd4b44d009.png",
+      "/images/playwright.png",
   },
   T3CHAT: {
     displayName: "T3 Chat",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/933ff9a2872c4015b3e3c749d9ccea48.png",
+      "/images/t3chat.png",
   },
   MCP: {
     displayName: "MCP",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/d659304038da4889975eecdb7a0aa31a.png",
+      "/images/mcp.png",
   },
   ASTRO: {
     displayName: "Astro",
@@ -531,7 +531,7 @@ export const brandedItems = {
   BUBBLETEA: {
     displayName: "Bubble Tea",
     logoUrl:
-      "https://picapi.janharkonen.fi/api/pics/2ea8f16731e74b1d9c44708ac276d19b.png",
+      "/images/bubbletea.png",
   },
 } satisfies Record<string, BrandedItem>;
 
