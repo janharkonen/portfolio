@@ -112,6 +112,8 @@ ${entries.map(urlXml).join("\n")}
   return new Response(body, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
+      // Matches HOUR_CACHE in server.mjs so SSR (if prerender is off) keeps the TTL.
+      "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
     },
   });
 };
