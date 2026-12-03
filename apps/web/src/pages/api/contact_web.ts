@@ -18,6 +18,26 @@ const MAX_EMAIL = 254;
 const MAX_MESSAGE = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Non-POST methods must not look like a missing route (Astro's default 404). */
+function methodNotAllowed(): Response {
+  return new Response("Method Not Allowed", {
+    status: 405,
+    headers: {
+      Allow: "POST",
+      "Cache-Control": "no-store",
+      "Content-Type": "text/plain; charset=utf-8",
+    },
+  });
+}
+
+export const GET: APIRoute = () => methodNotAllowed();
+export const HEAD: APIRoute = () => methodNotAllowed();
+export const PUT: APIRoute = () => methodNotAllowed();
+export const PATCH: APIRoute = () => methodNotAllowed();
+export const DELETE: APIRoute = () => methodNotAllowed();
+/** Catch OPTIONS and any other verb Astro does not map to a named export. */
+export const ALL: APIRoute = () => methodNotAllowed();
+
 export const POST: APIRoute = async ({ request, redirect }) => {
   const data = await request.formData();
   const name = data.get("name");
