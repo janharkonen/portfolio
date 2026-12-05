@@ -39,6 +39,14 @@ const CSP_AFTER_STYLE_SRC = [
 const CANONICAL_HOST = "janharkonen.fi";
 const WWW_HOST = `www.${CANONICAL_HOST}`;
 
+/**
+ * Short browser/CDN TTL for successful HTML pages. Static asset TTLs live in
+ * `server.mjs` (`HOUR_CACHE` / `WEEK_CACHE`); HTML is decided here because we
+ * need status + Content-Type after SSR (and must not override route headers).
+ */
+const HTML_CACHE = "public, max-age=300, stale-while-revalidate=86400";
+const NO_STORE = "no-store";
+
 /** Baseline security headers other than CSP (CSP is built per response). */
 const SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
   ["Strict-Transport-Security", "max-age=31536000; includeSubDomains"],
@@ -81,6 +89,35 @@ function applyBaselineSecurityHeaders(headers: Headers): void {
 }
 
 /**
+ * Set Cache-Control for HTML when the route did not already. Skips /api/*,
+ * redirects, and never overwrites an existing header. /thanks and non-200
+ * HTML get no-store; successful HTML gets HTML_CACHE.
+ */
+function applyHtmlCacheControl(
+  headers: Headers,
+  opts: { method: string; pathname: string; status: number },
+): void {
+  if (headers.has("Cache-Control")) return;
+
+  const method = opts.method.toUpperCase();
+  if (method !== "GET" && method !== "HEAD") return;
+  if (opts.pathname.startsWith("/api/")) return;
+  if (opts.status >= 300 && opts.status < 400) return;
+
+  if (opts.pathname === "/thanks" || opts.pathname.startsWith("/thanks/")) {
+    headers.set("Cache-Control", NO_STORE);
+    return;
+  }
+
+  if (opts.status !== 200) {
+    headers.set("Cache-Control", NO_STORE);
+    return;
+  }
+
+  headers.set("Cache-Control", HTML_CACHE);
+}
+
+/**
  * Prefer X-Forwarded-Host (proxy/CDN), then Host, then the URL host.
  * Lowercase and strip any port so comparisons stay exact.
  */
@@ -118,6 +155,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   const response = await next();
   const contentType = response.headers.get("content-type") ?? "";
+  const cacheOpts = {
+    method: context.request.method,
+    pathname: context.url.pathname,
+    status: response.status,
+  };
 
   if (!contentType.includes("text/html")) {
     applyBaselineSecurityHeaders(response.headers);
@@ -136,6 +178,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   headers.delete("content-length");
   applyBaselineSecurityHeaders(headers);
   headers.set("Content-Security-Policy", buildContentSecurityPolicy(styleHashes));
+  applyHtmlCacheControl(headers, cacheOpts);
 
   return new Response(html, {
     status: response.status,
