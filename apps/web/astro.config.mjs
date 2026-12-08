@@ -22,7 +22,8 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       weights: ["100 900"], // variable range; page uses 300–900 (extrabold/black)
       styles: ["normal"],
-      subsets: ["latin", "latin-ext"], // Härkönen / Finnish
+      // latin covers ä/ö (U+00E4/U+00F6); latin-ext stays as a lazy @font-face fallback
+      subsets: ["latin", "latin-ext"],
     },
   ],
   build: {

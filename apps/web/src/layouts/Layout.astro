@@ -120,7 +120,7 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="author" href="/humans.txt" type="text/plain" />
 
-    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-inter" preload={[{ subset: "latin" }]} />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
