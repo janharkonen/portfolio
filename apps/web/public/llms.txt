@@ -2,7 +2,7 @@
 
 > Senior Full Stack Developer in Helsinki, Finland. Web apps and AI. Core stack: React, Go, Python, Convex, Postgres, Linux.
 
-Personal portfolio at https://janharkonen.fi. Focus areas include real-time UIs, typesafety, performance, and DX.
+Personal portfolio at https://janharkonen.fi. Focus areas include real-time UIs, type safety, performance, and DX.
 
 ## Contact
 
