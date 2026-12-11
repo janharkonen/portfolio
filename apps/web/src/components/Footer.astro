@@ -1,0 +1,24 @@
+---
+import { profile } from "../../../../packages/app_data/profile";
+
+const year = new Date().getFullYear();
+const sourceUrl = `${profile.github}/portfolio`;
+---
+
+<footer class="site-footer">
+  <p class="site-footer__copy">
+    © {year}
+    {profile.name}
+  </p>
+  <nav class="site-footer__links" aria-label="Footer">
+    <a href={profile.github} target="_blank" rel="me noopener noreferrer"
+      >GitHub</a
+    >
+    <a href={profile.linkedin} target="_blank" rel="me noopener noreferrer"
+      >LinkedIn</a
+    >
+    <a href={sourceUrl} target="_blank" rel="noopener noreferrer"
+      >Site source</a
+    >
+  </nav>
+</footer>
