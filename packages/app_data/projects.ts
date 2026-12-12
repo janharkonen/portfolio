@@ -160,7 +160,7 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    name: "PICAPI",
+    name: "PicAPI",
     imageUrl: "/projects/picapi-2025.webp",
     githubUrl: "https://github.com/janharkonen/picapi",
     year: "2025",

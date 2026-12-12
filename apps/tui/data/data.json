@@ -290,12 +290,12 @@
       "featured": false
     },
     {
-      "name": "PICAPI",
+      "name": "PicAPI",
       "githubUrl": "https://github.com/janharkonen/picapi",
       "year": "2025",
       "description": "API for manipulating images directly from URL parameters + platform to save own pictures in the cloud",
       "tech": [
-        "Vanilla Javascript",
+        "Vanilla JavaScript",
         "Python",
         "SQLite",
         "Hetzner"

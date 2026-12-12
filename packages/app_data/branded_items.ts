@@ -153,7 +153,7 @@ export const brandedItems = {
     logoUrl: "/logos/tanstack.svg",
   },
   JAVASCRIPT: {
-    displayName: "Javascript",
+    displayName: "JavaScript",
     logoUrl: "/logos/javascript.svg",
   },
   TYPESCRIPT: {
@@ -371,7 +371,7 @@ export const brandedItems = {
     logoUrl: "/logos/sqlite.svg",
   },
   VANILLAJS: {
-    displayName: "Vanilla Javascript",
+    displayName: "Vanilla JavaScript",
     logoUrl: "/logos/vanillajs.svg",
   },
   NEXTJS: {
