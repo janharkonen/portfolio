@@ -157,7 +157,7 @@ export const brandedItems = {
     logoUrl: "/logos/javascript.svg",
   },
   TYPESCRIPT: {
-    displayName: "Typescript",
+    displayName: "TypeScript",
     logoUrl: "/logos/typescript.svg",
   },
   PYQT4: {
