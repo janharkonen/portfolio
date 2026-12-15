@@ -243,6 +243,7 @@
     },
     {
       "name": "Piggybank",
+      "githubUrl": "https://github.com/janharkonen/piggybank",
       "year": "2025",
       "description": "Personal finance tracker",
       "tech": [
