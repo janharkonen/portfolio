@@ -60,7 +60,7 @@ export const experiences: Experience[] = [
     logo: { key: "SEMANTUM", height: 36, width: 36 },
     role: "Software Developer / Data Analyst",
     company: "Semantum Oy",
-    period: "Feb 2020–Sep 2020",
+    period: "2020",
     description: "LCA dashboard for environmental impact assessment",
     tech: ["JAVA", "INFLUXDB", "DOCKER", "HASKELL"],
   },
@@ -68,7 +68,7 @@ export const experiences: Experience[] = [
     logo: { key: "AALTOSCI", height: 50, width: 50 },
     role: "Research Assistant",
     company: "Aalto University School of Science",
-    period: "Jun 2019–Dec 2019",
+    period: "2019",
     description:
       "Simulating and calculating the annihilating electron-positron pair momentum density in a solid in the atomic scale using quantum Monte Carlo methods",
     tech: ["FORTRAN", "QUANTUMESPRESSO", "CASINO", "CSCMAHTI"],
@@ -89,7 +89,7 @@ export const experiences: Experience[] = [
     logo: { key: "AALTOSCI", height: 50, width: 50 },
     role: "Research Assistant",
     company: "Aalto University School of Science",
-    period: "Summer 2018",
+    period: "2018",
     description: "Semiconductor enhancement factor simulation",
     tech: ["FORTRAN", "QUANTUMESPRESSO", "CASINO", "CSCMAHTI"],
     documents: [
