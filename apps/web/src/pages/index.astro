@@ -599,4 +599,55 @@ I'd like to chat about..."
       }, 1500);
     });
   }
+
+  const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
+  const contactStatus = document.querySelector<HTMLElement>(
+    "#contact-form-status",
+  );
+  const contactSubmit = contactForm?.querySelector<HTMLButtonElement>(
+    'button[type="submit"]',
+  );
+
+  if (contactForm && contactStatus && contactSubmit) {
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      contactSubmit.disabled = true;
+      delete contactStatus.dataset.state;
+      contactStatus.textContent = "Sending...";
+
+      try {
+        const res = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+
+        let payload: { message?: string } = {};
+        try {
+          payload = (await res.json()) as { message?: string };
+        } catch {
+          // Non-JSON body; use fallback messages below.
+        }
+
+        if (res.ok) {
+          contactForm.reset();
+          contactStatus.dataset.state = "success";
+          contactStatus.textContent =
+            payload.message ?? "Message sent! Thanks for reaching out.";
+        } else {
+          contactStatus.dataset.state = "error";
+          contactStatus.textContent =
+            payload.message ??
+            "Something went wrong. Please try again or email me directly.";
+        }
+      } catch {
+        contactStatus.dataset.state = "error";
+        contactStatus.textContent =
+          "Something went wrong. Please try again or email me directly.";
+      } finally {
+        contactSubmit.disabled = false;
+      }
+    });
+  }
 </script>

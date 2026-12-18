@@ -18,6 +18,27 @@ const MAX_EMAIL = 254;
 const MAX_MESSAGE = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const JSON_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+} as const;
+
+const SUCCESS_MESSAGE = "Message sent! Thanks for reaching out.";
+
+function wantsJson(request: Request): boolean {
+  return request.headers.get("accept")?.includes("application/json") ?? false;
+}
+
+function jsonResponse(
+  body: Record<string, unknown>,
+  status: number,
+): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: JSON_HEADERS,
+  });
+}
+
 /** Non-POST methods must not look like a missing route (Astro's default 404). */
 function methodNotAllowed(): Response {
   return new Response("Method Not Allowed", {
@@ -39,7 +60,15 @@ export const DELETE: APIRoute = () => methodNotAllowed();
 export const ALL: APIRoute = () => methodNotAllowed();
 
 export const POST: APIRoute = async ({ request, redirect }) => {
-  const data = await request.formData();
+  const preferJson = wantsJson(request);
+
+  let data: FormData;
+  try {
+    data = await request.formData();
+  } catch {
+    return jsonResponse({ message: "Invalid form data" }, 400);
+  }
+
   const name = data.get("name");
   const email = data.get("email");
   const message = data.get("message");
@@ -47,6 +76,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
   // Bots fill every field; humans never see this one. Pretend it worked.
   if (typeof honeypot === "string" && honeypot.trim() !== "") {
+    if (preferJson) {
+      return jsonResponse({ ok: true, message: SUCCESS_MESSAGE }, 200);
+    }
     return redirect("/thanks", 303);
   }
 
@@ -58,10 +90,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     !email.trim() ||
     !message.trim()
   ) {
-    return new Response(
-      JSON.stringify({ message: "Missing required fields" }),
-      { status: 400 },
-    );
+    return jsonResponse({ message: "Missing required fields" }, 400);
   }
 
   if (
@@ -69,15 +98,11 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     email.length > MAX_EMAIL ||
     message.replaceAll("\r\n", "\n").length > MAX_MESSAGE
   ) {
-    return new Response(JSON.stringify({ message: "Field too long" }), {
-      status: 400,
-    });
+    return jsonResponse({ message: "Field too long" }, 400);
   }
 
   if (!EMAIL_PATTERN.test(email.trim())) {
-    return new Response(JSON.stringify({ message: "Invalid email address" }), {
-      status: 400,
-    });
+    return jsonResponse({ message: "Invalid email address" }, 400);
   }
 
   const { error } = await resend.emails.send({
@@ -93,9 +118,11 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   });
 
   if (error) {
-    return new Response(JSON.stringify({ message: error.message }), {
-      status: 500,
-    });
+    return jsonResponse({ message: error.message }, 500);
+  }
+
+  if (preferJson) {
+    return jsonResponse({ ok: true, message: SUCCESS_MESSAGE }, 200);
   }
 
   return redirect("/thanks", 303);
