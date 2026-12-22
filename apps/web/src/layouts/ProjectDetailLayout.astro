@@ -1,18 +1,94 @@
 ---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ArrowLeft } from "@lucide/astro";
+import { projects } from "../../../../packages/app_data/projects";
 import Layout from "./Layout.astro";
 
 const { frontmatter } = Astro.props;
+
+function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+}
+
+function webpDimensions(
+  absolutePath: string,
+): { width: number; height: number } | undefined {
+  try {
+    const buf = readFileSync(absolutePath);
+    if (
+      buf.length < 30 ||
+      buf.toString("ascii", 0, 4) !== "RIFF" ||
+      buf.toString("ascii", 8, 12) !== "WEBP"
+    ) {
+      return undefined;
+    }
+
+    const chunkType = buf.toString("ascii", 12, 16);
+    if (chunkType === "VP8X") {
+      return {
+        width: 1 + buf.readUIntLE(24, 3),
+        height: 1 + buf.readUIntLE(27, 3),
+      };
+    }
+    if (chunkType === "VP8L" && buf[20] === 0x2f) {
+      const bits = buf.readUInt32LE(21);
+      return {
+        width: (bits & 0x3fff) + 1,
+        height: ((bits >> 14) & 0x3fff) + 1,
+      };
+    }
+    if (chunkType === "VP8 ") {
+      return {
+        width: buf.readUInt16LE(26) & 0x3fff,
+        height: buf.readUInt16LE(28) & 0x3fff,
+      };
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const pagePath = normalizePath(Astro.url.pathname);
+const project = projects.find(
+  (item) => item.readMore != null && normalizePath(item.readMore) === pagePath,
+);
+
+const image = frontmatter?.image ?? project?.imageUrl;
+const imageAlt =
+  frontmatter?.imageAlt ??
+  (project?.imageUrl != null && frontmatter?.image == null
+    ? `${project.name} preview`
+    : undefined);
+
+let imageWidth: number | undefined = frontmatter?.imageWidth;
+let imageHeight: number | undefined = frontmatter?.imageHeight;
+
+if (
+  imageWidth == null &&
+  imageHeight == null &&
+  typeof image === "string" &&
+  image.startsWith("/projects/") &&
+  image.toLowerCase().endsWith(".webp")
+) {
+  const dimensions = webpDimensions(join(process.cwd(), "public", image));
+  if (dimensions) {
+    imageWidth = dimensions.width;
+    imageHeight = dimensions.height;
+  }
+}
 ---
 
 <Layout
   title={frontmatter?.title}
   description={frontmatter?.description}
-  image={frontmatter?.image}
-  imageWidth={frontmatter?.imageWidth}
-  imageHeight={frontmatter?.imageHeight}
+  image={image}
+  imageWidth={imageWidth}
+  imageHeight={imageHeight}
   imageType={frontmatter?.imageType}
-  imageAlt={frontmatter?.imageAlt}
+  imageAlt={imageAlt}
   noindex={frontmatter?.noindex}
 >
   <main id="main-content" class="project-detail" tabindex="-1">
