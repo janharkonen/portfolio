@@ -295,7 +295,7 @@ const moreProjects = projects.filter((project) => !project.featured);
                         rel="noopener noreferrer"
                       >
                         <ExternalLink size={16} aria-hidden="true" />
-                        View project
+                        View project<span class="sr-only">: {project.name}</span>
                       </a>
                     )}
                     {project.githubUrl && (
@@ -314,12 +314,14 @@ const moreProjects = projects.filter((project) => !project.featured);
                           decoding="async"
                           aria-hidden="true"
                         />
-                        GitHub
+                        GitHub<span class="sr-only">
+                          {" "}repository for {project.name}
+                        </span>
                       </a>
                     )}
                     {project.readMore && (
                       <a class="project-read-more" href={project.readMore}>
-                        More
+                        More<span class="sr-only"> about {project.name}</span>
                         <ArrowRight size={16} aria-hidden="true" />
                       </a>
                     )}
@@ -365,7 +367,7 @@ const moreProjects = projects.filter((project) => !project.featured);
                             rel="noopener noreferrer"
                           >
                             <ExternalLink size={16} aria-hidden="true" />
-                            View project
+                            View project<span class="sr-only">: {project.name}</span>
                           </a>
                         )}
                         {project.githubUrl && (
@@ -384,12 +386,14 @@ const moreProjects = projects.filter((project) => !project.featured);
                               decoding="async"
                               aria-hidden="true"
                             />
-                            GitHub
+                            GitHub<span class="sr-only">
+                              {" "}repository for {project.name}
+                            </span>
                           </a>
                         )}
                         {project.readMore && (
                           <a class="project-read-more" href={project.readMore}>
-                            More
+                            More<span class="sr-only"> about {project.name}</span>
                             <ArrowRight size={16} aria-hidden="true" />
                           </a>
                         )}
