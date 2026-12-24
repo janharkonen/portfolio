@@ -1,7 +1,7 @@
 ---
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowLeft } from "@lucide/astro";
+import { ArrowLeft, ExternalLink } from "@lucide/astro";
 import { projects } from "../../../../packages/app_data/projects";
 import Layout from "./Layout.astro";
 
@@ -92,10 +92,49 @@ if (
   noindex={frontmatter?.noindex}
 >
   <main id="main-content" class="project-detail" tabindex="-1">
-    <a class="project-detail__back" href="/#projects-heading">
-      <ArrowLeft size={16} aria-hidden="true" />
-      Back to projects
-    </a>
+    <div class="project-detail__top">
+      <a class="project-detail__back" href="/#projects-heading">
+        <ArrowLeft size={16} aria-hidden="true" />
+        Back to projects
+      </a>
+      {
+        (project?.projectUrl || project?.githubUrl) && (
+          <div class="project-links">
+            {project.projectUrl && (
+              <a
+                href={project.projectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <ExternalLink size={16} aria-hidden="true" />
+                View project<span class="sr-only">: {project.name}</span>
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  class="project-link-icon"
+                  src="/logos/github.svg"
+                  alt=""
+                  width="16"
+                  height="16"
+                  loading="lazy"
+                  decoding="async"
+                  aria-hidden="true"
+                />
+                GitHub<span class="sr-only">
+                  {" "}repository for {project.name}
+                </span>
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
     <slot />
   </main>
 </Layout>

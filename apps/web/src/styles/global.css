@@ -800,12 +800,19 @@ html {
   box-shadow: 0 16px 34px rgba(24, 33, 45, 0.07);
 }
 
+.project-detail__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 36px;
+}
+
 .project-detail__back {
   display: inline-flex;
   width: fit-content;
   align-items: center;
   gap: 7px;
-  margin-bottom: 36px;
   color: var(--muted);
   font-size: 0.84rem;
   font-weight: 700;
@@ -813,6 +820,11 @@ html {
 
 .project-detail__back:hover {
   color: var(--ink);
+}
+
+.project-detail__top .project-links {
+  margin-top: 0;
+  margin-left: auto;
 }
 
 .project-detail > p:first-of-type {
