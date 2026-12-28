@@ -895,6 +895,48 @@ html {
   vertical-align: middle;
 }
 
+.project-detail table {
+  width: 100%;
+  margin: 20px 0 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.project-detail th,
+.project-detail td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--muted);
+  vertical-align: top;
+}
+
+.project-detail th {
+  color: var(--ink);
+  font-weight: 700;
+  background: color-mix(in srgb, var(--surface) 70%, var(--line));
+}
+
+.project-detail code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.12em 0.35em;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 65%, var(--line));
+  color: var(--ink);
+}
+
+.project-detail__example-img {
+  display: block;
+  width: auto;
+  max-width: min(220px, 100%);
+  height: auto;
+  margin: 18px auto 0;
+  border: 1px solid var(--line);
+  object-fit: contain;
+}
+
 .variant-3 {
   --page: #f6f1e7;
   --surface: #fffaf0;

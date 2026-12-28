@@ -1,0 +1,85 @@
+---
+layout: ../layouts/ProjectDetailLayout.astro
+title: "One source of truth — Jan Härkönen"
+description: "One source of truth is a Go vs Redis experiment for searching and filtering 100k+ products with pagination and text filters."
+---
+
+import Logo from "../components/Logo.astro";
+
+**2025**
+
+# One source of truth
+
+![One source of truth](/projects/one-source-of-truth-2025.webp)
+
+## Overview
+
+One source of truth is a tool to search and filter a vast array of products blazingly fast. Initially the purpose was to create a separate API endpoint for my product database in my other project [Offer Generator](/offer-generator).
+
+I wanted to experiment with search performance and decided to use Go and Redis. I made 2 versions: one with RediSearch and one with a simple hashmap in the Go API layer. Let's make a comparison, shall we?
+
+The base of the product database is a simple JSON file with over 100 000 products. The database can be sharded into multiple parts based on the supplier name. Each supplier had total number of products ranging from 100 to 60 000. Quite the range but that certainly enables a good test case for the search performance.
+
+In the Go hashmap version, I used the Gin framework for the REST API and I used a simple hashmap to store the products. I created a single inverted index for the products based on the supplier. On the Redis side, I stored each item as a JSON using RedisJSON and then created a RediSearch index for all of the columns found in the entire database. Then I created some API routes to query the database using pagination and filtering. For RediSearch, I used the Redis' NodeJS client to query the database from NextJS AppRouter's API routes, but for the hashmap version I brute forced it. I simply iterated over the hashmap and then filtered the products based on the search query. The only optimization I did was the inverted index for the hashmap based on the supplier name.
+
+The results were quite interesting. Here is a summary of some of the observations I made:
+
+| | Go Solution | Redis Solution |
+| --- | --- | --- |
+| Average query time (4,300 products) | 8ms | 34ms |
+| Average query time (60,000 products) | 45ms / 100ms / 200ms | 50ms |
+| Docker image size | 20MB | 830MB |
+| Maintainability | Easy | Hard |
+| API | Not stateless | Stateless |
+
+We have to keep in mind that the size of the whole corpus is only about 100MB large. First of all, for small lists of items the Go solution is faster. That might be because in Go a simple loop is very efficient and can even run concurrently, whereas in RediSearch the index is tokenized for each column and then the results are then aggregated. For bigger lists I witnessed something odd. The Redis solution was performing very well in O(1) time, whereas the Go solution was performing sometimes just as well and sometimes at 2x or 4x the time. I suspect that it might be because some of the hashmap elements might be a longer character string, in which case the Go slice doubles in size. For even bigger elements the slice size quadruples so the time to resolve the query apparently grows in O(n²) time unpredictably. For a more definitive answer I'd have to investigate this phenomenon more thoroughly. The Docker image size is quite interesting. The Go solution is only 20MB large, whereas the Redis solution is 830MB large. That's a 41.5x difference. The Go solution is also much easier to maintain and deploy. The Redis solution is more complex and requires a more robust infrastructure.
+
+The biggest issue with the Redis solution was the tokenization strategy. I wanted my front end to react to writing text in the filter from the very first character written. This wasn't doable with RediSearch because the index tokenizes each word and whitespace separately. The RedisCLI's query builder did support wildcard notation (e.g. `*thisstringshouldneintheresult*`) but it didn't allow for a single-character wildcard (e.g. `*t*`) or a string with a whitespace (e.g. `*thisstringisintheresult *`). I probably could have used a simple regex to fix that issue, but it would make the code a mess. Perhaps I could experiment with just loading the JSON entries into the database and then create a custom Lua script to search the database using EVAL or Redis Functions? Considering Lua is a scripting language I suspect that it would still be slower than the Go solution.
+
+This brings me to my next point of maintainability. The Go solution is much easier to understand, whereas the Redis solution requires using the Redis NodeJS client and knowledge on how to build a RediSearch query. The Docker image size was over 40x larger for the Redis solution. The Go solution is also much easier to deploy and scale. The Redis solution requires a more robust infrastructure and a more complex deployment process.
+
+The way I built my Go solution was a bit outside the box, because it clearly breaks the rule of a stateless API, because it had a global variable to store the hashmap. I did this because I wanted to avoid the overhead of creating a new hashmap for each request and it does pay off performance-wise.
+
+## Key Features
+
+- Search products with pagination
+- Filter products by input text
+- Great UX with extremely fast search performance
+
+## Tech stack
+
+- Front-end:
+  <Logo skill="NEXTJS" />
+  <Logo skill="REACT" />
+  <Logo skill="TYPESCRIPT" />
+- UI:
+  <Logo skill="SHADCN" />
+  <Logo skill="TAILWIND" />
+- API:
+  <Logo skill="GOLANG" />
+  <Logo skill="GIN" />
+- Database:
+  <Logo skill="REDIS" />
+  <Logo skill="REDISEARCH" />
+  <Logo skill="REDISJSON" />
+  <Logo skill="LUA" />
+- Containerization:
+  <Logo skill="DOCKER" />
+- Deployment:
+  <Logo skill="HETZNER" />
+  <Logo skill="DEBIAN" />
+- Reverse proxy:
+  <Logo skill="NGINX" />
+- DNS:
+  <Logo skill="CLOUDFLARE" />
+- IDE / AI:
+  <Logo skill="CURSOR" />
+- Version control:
+  <Logo skill="GIT" />
+
+## What I learned
+
+- Redisstack / RediSearch / RedisJSON
+- Search concepts: inverted index, tokenization, wildcard, pagination, filtering
+- Lua scripting
+- Redis's Lua runtime environment has a maximum size of input arguments of 64kb

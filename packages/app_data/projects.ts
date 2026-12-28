@@ -144,6 +144,7 @@ export const projects: Project[] = [
   {
     name: "One source of truth",
     imageUrl: "/projects/one-source-of-truth-2025.webp",
+    readMore: "/one-source-of-truth",
     year: "2025",
     description:
       "A tool to search and filter a vast array of products blazingly fast",
@@ -164,6 +165,7 @@ export const projects: Project[] = [
     name: "PicAPI",
     imageUrl: "/projects/picapi-2025.webp",
     githubUrl: "https://github.com/janharkonen/picapi",
+    readMore: "/picapi",
     year: "2025",
     description:
       "API for manipulating images directly from URL parameters + platform to save own pictures in the cloud",

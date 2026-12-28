@@ -1,0 +1,90 @@
+---
+layout: ../layouts/ProjectDetailLayout.astro
+title: "PicAPI — Jan Härkönen"
+description: "PicAPI transforms images via URL parameters and offers a simple drag-and-drop front-end for uploading and sharing picture URLs."
+---
+
+import Logo from "../components/Logo.astro";
+
+**2025**
+
+# PicAPI
+
+![PicAPI](/projects/picapi-2025.webp)
+
+## Overview
+
+PicAPI was spawned out of frustration.
+
+Placing and framing images in a React project is annoying. Whenever I need padding or cropping for my pictures or simply just adding a solid background, I had to open MS paint, make changes, save it in my React project's public directory and then hope that the placement is even remotely adequate. Eventually I stopped using Windows entirely and switched to Linux. Relying only on GIMP was even worse, since it was pretty much impossible to quickly do the simplest image manipulation as an inexperienced GIMP user. All of this was time consuming and I hated it.
+
+I tried using AWS S3, which freed me from the shackles of saving images in my React public directory, since I could get a URL for each picture. But it was still annoying to modify the picture and to reupload the image into S3 and copy-pasting the new URL.
+
+Next I tried UploadThing (shoutout to [Theo](https://www.youtube.com/@t3dotgg)). It was an improvement compared to S3, since the uploading process was as simple as a drag and drop. But it was still annoying to first modify the picture and then reupload and re-copy the URL.
+
+This led me to a simple idea: what if we could transform images simply by adding parameters to their URLs? I wasn't aware of any product like that. **“Dammit, I'll make it myself“**, I thought. Thus PicAPI was born.
+
+PicAPI also offers a simple front-end, where you can upload your pictures in a cloud server by simply dragging and dropping, and copying the image URL is only one click away.
+
+As a simple example, here is a picture as is, with no manipulation:
+
+<img
+  class="project-detail__example-img"
+  src="/projects/picapi-example.webp"
+  alt="Example image without manipulation"
+  width="128"
+  height="162"
+  loading="lazy"
+  decoding="async"
+/>
+
+To manipulate this picture with PicAPI, we can add URL parameters, for example `?BGc=gray&BG=125`. That pads the image to 125% of its size with a gray background:
+
+<img
+  class="project-detail__example-img"
+  src="/projects/picapi-example-padded.webp"
+  alt="Example image with gray background padding"
+  width="160"
+  height="202"
+  loading="lazy"
+  decoding="async"
+/>
+
+## Key Features
+
+- Manipulating images with URL parameters
+- Uploading images to the cloud with a simple drag and drop
+
+## Tech stack
+
+- Front-end:
+  <Logo skill="VANILLAJS" />
+  <Logo skill="HTML" />
+  <Logo skill="CSS" />
+- API:
+  <Logo skill="PYTHON" />
+  <Logo skill="FLASK_OLD" />
+- Database:
+  <Logo skill="SQLITE" />
+- Auth:
+  My own RSA encryption implementation
+- Containerization:
+  <Logo skill="DOCKER" />
+- Deployment:
+  <Logo skill="HETZNER" />
+  <Logo skill="DEBIAN" />
+- Reverse proxy:
+  <Logo skill="NGINX" />
+- DNS:
+  <Logo skill="CLOUDFLARE" />
+- AI tools:
+  <Logo skill="CLAUDE" />
+- IDE:
+  <Logo skill="VSCODE" />
+- Version control:
+  <Logo skill="GIT" />
+  <Logo skill="GITKRAKEN" />
+
+## What I learned
+
+- Making a simple front-end with vanilla JS, HTML and CSS with no fancy frameworks
