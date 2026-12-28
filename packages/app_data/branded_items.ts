@@ -235,7 +235,7 @@ export const brandedItems = {
   },
   ZUSTAND: {
     displayName: "Zustand",
-    logoUrl: "/logos/zustand.svg",
+    logoUrl: "/logos/zustand.webp",
   },
   DOCKER: {
     displayName: "Docker",
