@@ -18,7 +18,6 @@ html {
 /* Measure the full page outside the centered content, excluding the scrollbar. */
 .portfolio-home {
   container-type: inline-size;
-  overflow-x: clip;
   --home-width: min(46rem, 100cqi - 2rem);
 }
 
@@ -487,6 +486,8 @@ html {
 }
 
 .project-track {
+  /* Keep absolutely positioned screen-reader labels inside the scroll area. */
+  position: relative;
   /* Snap under the heading, but let earlier cards scroll into the left gutter. */
   --gutter: calc((100cqi - var(--home-width)) / 2);
   margin-inline: calc(-1 * var(--gutter));
