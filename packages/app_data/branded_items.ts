@@ -51,17 +51,17 @@ export const brandedItems = {
   SEMANTUM: {
     displayName: "Semantum Oy",
     logoUrl:
-      "/images/semantum.png",
+      "/images/semantum.webp",
   },
   AALTOSCI: {
     displayName: "Aalto University School of Science",
     logoUrl:
-      "/images/aalto-sci.png",
+      "/images/aalto-sci.webp",
   },
   KAIST: {
     displayName: "Korea Advanced Institute of Science and Technology (KAIST)",
     logoUrl:
-      "/images/kaist.png",
+      "/images/kaist.webp",
   },
   DELPHI: {
     displayName: "Delphi",
@@ -163,11 +163,11 @@ export const brandedItems = {
   PYQT4: {
     displayName: "PyQT 4",
     logoUrl:
-      "/images/pyqt4.png",
+      "/images/pyqt4.webp",
   },
   TKINTER: {
     displayName: "Tkinter",
-    logoUrl: "/logos/wing.png",
+    logoUrl: "/logos/wing.webp",
   },
   PANDAS: {
     displayName: "Pandas",
@@ -331,12 +331,12 @@ export const brandedItems = {
   QUANTUMESPRESSO: {
     displayName: "Quantum ESPRESSO",
     logoUrl:
-      "/images/quantum-espresso.png",
+      "/images/quantum-espresso.webp",
   },
   CASINO: {
     displayName: "CASINO",
     logoUrl:
-      "/images/casino.png",
+      "/images/casino.webp",
   },
   CSCMAHTI: {
     displayName: "CSC Mahti",
@@ -389,7 +389,7 @@ export const brandedItems = {
   GIN: {
     displayName: "Gin",
     logoUrl:
-      "/images/gin.png",
+      "/images/gin.webp",
   },
   BASH: {
     displayName: "Bash",
@@ -406,7 +406,7 @@ export const brandedItems = {
   GITHUBACTIONS: {
     displayName: "GitHub Actions",
     logoUrl:
-      "/images/github-actions.png",
+      "/images/github-actions.webp",
   },
   ECR: {
     displayName: "ECR",
@@ -447,12 +447,12 @@ export const brandedItems = {
   CADDY: {
     displayName: "Caddy",
     logoUrl:
-      "/images/caddy.png",
+      "/images/caddy.webp",
   },
   WATCHTOWER: {
     displayName: "Watchtower",
     logoUrl:
-      "/images/watchtower.png",
+      "/images/watchtower.webp",
   },
   CLERK: {
     displayName: "Clerk",
@@ -477,7 +477,7 @@ export const brandedItems = {
   SPRINGBOOT: {
     displayName: "Spring Boot",
     logoUrl:
-      "/images/spring-boot.png",
+      "/images/spring-boot.webp",
   },
   GCP: {
     displayName: "Google Cloud",
@@ -512,12 +512,12 @@ export const brandedItems = {
   PLAYWRIGHT: {
     displayName: "Playwright",
     logoUrl:
-      "/images/playwright.png",
+      "/images/playwright.webp",
   },
   T3CHAT: {
     displayName: "T3 Chat",
     logoUrl:
-      "/images/t3chat.png",
+      "/images/t3chat.webp",
   },
   MCP: {
     displayName: "MCP",
@@ -531,7 +531,7 @@ export const brandedItems = {
   BUBBLETEA: {
     displayName: "Bubble Tea",
     logoUrl:
-      "/images/bubbletea.png",
+      "/images/bubbletea.webp",
   },
 } satisfies Record<string, BrandedItem>;
 
