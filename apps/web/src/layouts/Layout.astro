@@ -43,7 +43,7 @@ interface Props {
 }
 
 const {
-  bodyClass = "min-h-screen bg-neutral-950 text-white max-w-screen-md mx-auto px-4",
+  bodyClass = "min-h-screen max-w-screen-md mx-auto px-4",
   themeClass = "portfolio-makeover variant-3",
   title = "Jan Härkönen — Senior Full Stack Developer",
   description = DEFAULT_DESCRIPTION,
@@ -109,17 +109,8 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta
-      name="theme-color"
-      content="#f6f1e7"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#16181d"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#f6f1e7" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
