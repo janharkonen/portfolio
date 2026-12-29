@@ -213,6 +213,10 @@ export const brandedItems = {
     displayName: "LaTeX",
     logoUrl: "/logos/latex.svg",
   },
+  TYPST: {
+    displayName: "Typst",
+    logoUrl: "/logos/typst.svg",
+  },
   FORTRAN: {
     displayName: "Fortran",
     logoUrl: "/logos/fortran.svg",
