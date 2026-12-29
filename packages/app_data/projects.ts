@@ -155,7 +155,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "A tool to search and filter a vast array of products blazingly fast",
-    tech: ["NEXTJS", "GOLANG", "REDIS", "LUA", "DOCKER", "HETZNER"],
+    tech: ["NEXTJS", "GOLANG", "REDIS", "LUA", "DOCKER_1", "HETZNER"],
     featured: false,
   },
   {
@@ -186,7 +186,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "Web application to track the progress level of listed items for each user in real time using websockets",
-    tech: ["SVELTE", "BUN", "REDIS", "DOCKER", "GITHUBACTIONS", "AZURE"],
+    tech: ["SVELTE", "BUN", "REDIS", "DOCKER_1", "GITHUBACTIONS", "AZURE"],
     featured: false,
   },
   {
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     year: "2024–2025",
     description:
       "Product data synchronization and sales processes automation tool as a web app aimed at small businesses",
-    tech: ["REACT", "PYTHON", "POSTGRESQL", "DOCKER", "HETZNER"],
+    tech: ["REACT", "PYTHON", "POSTGRESQL", "DOCKER_1", "HETZNER"],
     featured: true,
   },
   {
