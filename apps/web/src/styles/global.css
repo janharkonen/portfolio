@@ -985,18 +985,18 @@ html {
 }
 
 .variant-3 {
-  --page: #f6f1e7;
-  --surface: #fffaf0;
-  --surface-strong: #fffaf0;
+  --page: #ede6d9;
+  --surface: #f7efe2;
+  --surface-strong: var(--surface);
   --ink: #282d35;
-  --muted: #6d716f;
+  --muted: #626664;
   --line: rgba(58, 66, 80, 0.24);
   --accent: #365f8c;
   --accent-2: #d8c7a0;
   --radius: 2px;
   --shadow: 0 18px 0 rgba(58, 66, 80, 0.05);
   background:
-    linear-gradient(90deg, rgba(58, 66, 80, 0.06) 1px, transparent 1px) 0 0 /
+    linear-gradient(90deg, rgba(58, 66, 80, 0.07) 1px, transparent 1px) 0 0 /
       56px 56px,
     var(--page);
   counter-reset: project;

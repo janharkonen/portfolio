@@ -4,8 +4,8 @@
   "description": "Jan Härkönen — Senior Full Stack Developer based in Helsinki, Finland",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f1e7",
-  "theme_color": "#f6f1e7",
+  "background_color": "#ede6d9",
+  "theme_color": "#ede6d9",
   "icons": [
     {
       "src": "/apple-touch-icon.png",
