@@ -265,6 +265,10 @@ export const brandedItems = {
     displayName: "Docker",
     logoUrl: "/logos/docker.svg",
   },
+  DOCKER_2: {
+    displayName: "Docker",
+    logoUrl: "/logos/docker_2.svg",
+  },
   SUBLIME: {
     displayName: "Sublime text",
     logoUrl: "/logos/sublime.svg",
