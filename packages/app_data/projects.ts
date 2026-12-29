@@ -88,7 +88,7 @@ export const projects: Project[] = [
     year: "2026",
     description:
       "Terminal twin of this portfolio site (ssh terminal.janharkonen.fi).",
-    tech: ["GOLANG", "BUBBLETEA", "HETZNER"],
+    tech: ["GOLANG", "BUBBLETEA", "CLOUDFLARE_TUNNELS", "RASPBERRY_PI"],
     featured: true,
   },
   {

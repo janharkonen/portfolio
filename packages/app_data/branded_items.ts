@@ -241,6 +241,10 @@ export const brandedItems = {
     displayName: "Cloudflare",
     logoUrl: "/logos/cloudflare.svg",
   },
+  CLOUDFLARE_TUNNELS: {
+    displayName: "Cloudflare Tunnels",
+    logoUrl: "/logos/cloudflare.svg",
+  },
   R2: {
     displayName: "Cloudflare R2",
     logoUrl: "/logos/cloudflare.svg",
@@ -397,6 +401,10 @@ export const brandedItems = {
   DEBIAN: {
     displayName: "Debian",
     logoUrl: "/logos/debian.svg",
+  },
+  RASPBERRY_PI: {
+    displayName: "Raspberry Pi",
+    logoUrl: "/logos/raspberrypi.svg",
   },
   SQLITE: {
     displayName: "SQLite",
