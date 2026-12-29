@@ -132,25 +132,25 @@ export const brandedItems = {
     displayName: "Tailwind CSS",
     logoUrl: "/logos/tailwindcss.svg",
   },
-  TANSTACK: {
+  TANSTACK_1: {
     displayName: "TanStack",
-    logoUrl: "/logos/tanstack.svg",
+    logoUrl: "/logos/tanstack_1.svg",
   },
-  TANSTACK_START: {
+  TANSTACK_START_1: {
     displayName: "TanStack Start",
-    logoUrl: "/logos/tanstack.svg",
+    logoUrl: "/logos/tanstack_1.svg",
   },
-  TANSTACK_QUERY: {
+  TANSTACK_QUERY_1: {
     displayName: "TanStack Query",
-    logoUrl: "/logos/tanstack.svg",
+    logoUrl: "/logos/tanstack_1.svg",
   },
-  TANSTACK_ROUTER: {
+  TANSTACK_ROUTER_1: {
     displayName: "TanStack Router",
-    logoUrl: "/logos/tanstack.svg",
+    logoUrl: "/logos/tanstack_1.svg",
   },
-  TANSTACK_AI: {
+  TANSTACK_AI_1: {
     displayName: "TanStack AI",
-    logoUrl: "/logos/tanstack.svg",
+    logoUrl: "/logos/tanstack_1.svg",
   },
   JAVASCRIPT: {
     displayName: "JavaScript",

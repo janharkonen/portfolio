@@ -21,7 +21,7 @@ export const projects: Project[] = [
     description:
       "AI-powered tool for managing live music events. Includes artist, event and venue management as well as ticket sales.",
     tech: [
-      "TANSTACK_START",
+      "TANSTACK_START_1",
       "REACT",
       "CONVEX",
       "BETTERAUTH",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     year: "2026",
     description:
       "Wedding site to inform guests about the wedding details. Includes schedule, sign-up, and other information as well as a photo album",
-    tech: ["REACT", "TANSTACK_ROUTER", "BUN", "CONVEX", "VERCEL", "R2"],
+    tech: ["REACT", "TANSTACK_ROUTER_1", "BUN", "CONVEX", "VERCEL", "R2"],
     featured: false,
   },
   {
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     description:
       "AI-powered search engine for Finnish travel destinations with customizable filters and sorting options using RAG-pipeline",
     tech: [
-      "TANSTACK_START",
+      "TANSTACK_START_1",
       "REACT",
       "BUN",
       "PYTHON",
@@ -98,7 +98,14 @@ export const projects: Project[] = [
     readMore: "/secure-receipt-share",
     year: "2026",
     description: "Secure way to share receipts with colleagues.",
-    tech: ["TANSTACK_START", "REACT", "BUN", "CONVEX", "BETTERAUTH", "RAILWAY"],
+    tech: [
+      "TANSTACK_START_1",
+      "REACT",
+      "BUN",
+      "CONVEX",
+      "BETTERAUTH",
+      "RAILWAY",
+    ],
     featured: false,
   },
   {

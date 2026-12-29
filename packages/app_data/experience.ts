@@ -20,7 +20,7 @@ export const experiences: Experience[] = [
     description: "Product data management software development",
     tech: [
       "REACT",
-      "TANSTACK_ROUTER",
+      "TANSTACK_ROUTER_1",
       "GRAPHQL",
       "NODEJS_OLD",
       "POSTGRESQL",
