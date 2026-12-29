@@ -21,7 +21,7 @@ export const projects: Project[] = [
     description:
       "AI-powered tool for managing live music events. Includes artist, event and venue management as well as ticket sales.",
     tech: [
-      "TANSTACK_START_1",
+      "TANSTACK_START_2",
       "REACT",
       "CONVEX",
       "BETTERAUTH",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     description:
       "AI-powered search engine for Finnish travel destinations with customizable filters and sorting options using RAG-pipeline",
     tech: [
-      "TANSTACK_START_1",
+      "TANSTACK_START_2",
       "REACT",
       "BUN",
       "PYTHON",
