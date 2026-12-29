@@ -120,6 +120,10 @@ export const brandedItems = {
     displayName: "Node.js",
     logoUrl: "/logos/nodedotjs.svg",
   },
+  NODEJS: {
+    displayName: "Node.js",
+    logoUrl: "/logos/nodejs.svg",
+  },
   HTML: {
     displayName: "HTML",
     logoUrl: "/logos/html.svg",
