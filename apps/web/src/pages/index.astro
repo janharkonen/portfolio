@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Logo from "../components/Logo.astro";
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpenText,
   Copy,
@@ -18,11 +19,13 @@ import { experiences } from "../../../../packages/app_data/experience";
 import { projects } from "../../../../packages/app_data/projects";
 import { profile } from "../../../../packages/app_data/profile";
 
-const featuredProjects = projects.filter((project) => project.featured);
-const moreProjects = projects.filter((project) => !project.featured);
+const orderedProjects = [
+  ...projects.filter((project) => project.featured),
+  ...projects.filter((project) => !project.featured),
+];
 ---
 
-<Layout>
+<Layout bodyClass="portfolio-home">
   <div class="portfolio-page">
     <!-- Hero -->
     <main id="main-content" tabindex="-1">
@@ -254,31 +257,59 @@ const moreProjects = projects.filter((project) => !project.featured);
         id="projects"
         class="section projects-section"
         aria-labelledby="projects-heading"
+        aria-roledescription="carousel"
       >
-        <div>
+        <div class="project-header">
           <h2
             id="projects-heading"
-            class="mt-2 text-4xl leading-[1.05] tracking-[-0.06em]"
+            class="text-4xl leading-[1.05] tracking-[-0.06em]"
           >
-            Featured projects
+            Projects
           </h2>
+          <div class="project-controls" hidden>
+            <button
+              type="button"
+              aria-label="Previous project"
+              aria-controls="project-track"
+              data-prev
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next project"
+              aria-controls="project-track"
+              data-next
+            >
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
-        <div class="project-grid project-grid--featured pt-4">
+        <div
+          id="project-track"
+          class="project-track"
+          role="group"
+          aria-labelledby="projects-heading"
+          tabindex="0"
+        >
           {
-            featuredProjects.map((project) => (
+            orderedProjects.map((project) => (
               <article class="project-card">
                 <Image
                   src={project.imageUrl}
                   alt={`${project.name} preview`}
                   width={640}
                   height={360}
-                  class="mb-[18px] block aspect-video w-full max-w-md mx-auto object-cover"
+                  class="block aspect-video w-full object-cover"
                 />
-                <div class="card-heading">
-                  <h3>{project.name}</h3>
+                <div class="project-meta">
                   <span>{project.year}</span>
+                  {project.featured && (
+                    <span class="project-badge">Featured</span>
+                  )}
                 </div>
+                <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <div class="tech-row">
                   {project.tech.map((tech) => (
@@ -296,7 +327,8 @@ const moreProjects = projects.filter((project) => !project.featured);
                         rel="noopener noreferrer"
                       >
                         <ExternalLink size={16} aria-hidden="true" />
-                        View project<span class="sr-only">: {project.name}</span>
+                        View project
+                        <span class="sr-only">: {project.name}</span>
                       </a>
                     )}
                     {project.githubUrl && (
@@ -315,8 +347,10 @@ const moreProjects = projects.filter((project) => !project.featured);
                           decoding="async"
                           aria-hidden="true"
                         />
-                        GitHub<span class="sr-only">
-                          {" "}repository for {project.name}
+                        GitHub
+                        <span class="sr-only">
+                          {" "}
+                          repository for {project.name}
                         </span>
                       </a>
                     )}
@@ -332,80 +366,6 @@ const moreProjects = projects.filter((project) => !project.featured);
             ))
           }
         </div>
-
-        {
-          moreProjects.length > 0 && (
-            <details class="projects-more">
-              <summary class="projects-show-all">Show all</summary>
-              <div class="project-grid project-grid--more pt-4">
-                {moreProjects.map((project) => (
-                  <article class="project-card project-card--compact">
-                    <Image
-                      src={project.imageUrl}
-                      alt={`${project.name} preview`}
-                      width={640}
-                      height={360}
-                      class="mb-[18px] block aspect-video w-full max-w-md mx-auto object-cover"
-                    />
-                    <div class="card-heading">
-                      <h3>{project.name}</h3>
-                      <span>{project.year}</span>
-                    </div>
-                    <p>{project.description}</p>
-                    <div class="tech-row">
-                      {project.tech.map((tech) => (
-                        <Logo skill={tech} />
-                      ))}
-                    </div>
-                    {(project.projectUrl ||
-                      project.githubUrl ||
-                      project.readMore) && (
-                      <div class="project-links">
-                        {project.projectUrl && (
-                          <a
-                            href={project.projectUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <ExternalLink size={16} aria-hidden="true" />
-                            View project<span class="sr-only">: {project.name}</span>
-                          </a>
-                        )}
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <img
-                              class="project-link-icon"
-                              src="/logos/github.svg"
-                              alt=""
-                              width="16"
-                              height="16"
-                              loading="lazy"
-                              decoding="async"
-                              aria-hidden="true"
-                            />
-                            GitHub<span class="sr-only">
-                              {" "}repository for {project.name}
-                            </span>
-                          </a>
-                        )}
-                        {project.readMore && (
-                          <a class="project-read-more" href={project.readMore}>
-                            More<span class="sr-only"> about {project.name}</span>
-                            <ArrowRight size={16} aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </details>
-          )
-        }
       </section>
     </main>
 
@@ -573,6 +533,38 @@ I'd like to chat about..."
   }
 
   document.querySelectorAll<HTMLElement>("[data-tabs]").forEach(initTabs);
+
+  const track = document.querySelector<HTMLElement>("#project-track");
+  const controls = document.querySelector<HTMLElement>(".project-controls");
+  const previous = controls?.querySelector<HTMLButtonElement>("[data-prev]");
+  const next = controls?.querySelector<HTMLButtonElement>("[data-next]");
+
+  if (track && controls && previous && next && track.children.length > 1) {
+    const updateControls = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end <= 1;
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= end - 1;
+    };
+
+    const move = (direction: -1 | 1) => {
+      const [first, second] = track.children;
+      const step =
+        second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      // The last stop can be less than a full card from the previous one.
+      const index =
+        direction === -1
+          ? Math.ceil((track.scrollLeft - 1) / step)
+          : Math.floor((track.scrollLeft + 1) / step);
+      track.scrollTo({ left: (index + direction) * step });
+    };
+
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    track.addEventListener("scroll", updateControls);
+    new ResizeObserver(updateControls).observe(track);
+    updateControls();
+  }
 
   // On touch devices there is no hover: first tap shows the tooltip,
   // second tap follows the link.
