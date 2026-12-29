@@ -152,6 +152,26 @@ export const brandedItems = {
     displayName: "TanStack AI",
     logoUrl: "/logos/tanstack_1.svg",
   },
+  TANSTACK_2: {
+    displayName: "TanStack",
+    logoUrl: "/logos/tanstack_2.svg",
+  },
+  TANSTACK_START_2: {
+    displayName: "TanStack Start",
+    logoUrl: "/logos/tanstack_2.svg",
+  },
+  TANSTACK_QUERY_2: {
+    displayName: "TanStack Query",
+    logoUrl: "/logos/tanstack_2.svg",
+  },
+  TANSTACK_ROUTER_2: {
+    displayName: "TanStack Router",
+    logoUrl: "/logos/tanstack_2.svg",
+  },
+  TANSTACK_AI_2: {
+    displayName: "TanStack AI",
+    logoUrl: "/logos/tanstack_2.svg",
+  },
   JAVASCRIPT: {
     displayName: "JavaScript",
     logoUrl: "/logos/javascript.svg",
