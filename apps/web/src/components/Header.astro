@@ -1,5 +1,5 @@
 ---
-import { FileText, LayoutGrid } from "@lucide/astro";
+import { FileText } from "@lucide/astro";
 import { brandedItems } from "../../../../packages/app_data/branded_items";
 import { profile } from "../../../../packages/app_data/profile";
 ---
@@ -10,10 +10,6 @@ import { profile } from "../../../../packages/app_data/profile";
   </a>
 
   <nav class="primary-nav" aria-label="Primary navigation">
-    <a href="/#projects">
-      <LayoutGrid size={16} aria-hidden="true" />
-      Projects
-    </a>
     <a href={profile.cv}>
       <FileText size={16} aria-hidden="true" />
       CV
