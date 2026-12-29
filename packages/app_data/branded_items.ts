@@ -298,6 +298,10 @@ export const brandedItems = {
     displayName: "Hugging Face",
     logoUrl: "/logos/huggingface.svg",
   },
+  OPEN_ROUTER: {
+    displayName: "OpenRouter",
+    logoUrl: "/logos/openrouter.svg",
+  },
   JWT: {
     displayName: "JSON Web Token",
     logoUrl: "/logos/jwt.svg",
