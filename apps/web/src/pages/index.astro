@@ -367,96 +367,96 @@ const orderedProjects = [
           }
         </div>
       </section>
-    </main>
 
-    <section
-      id="contact"
-      class="contact-footer"
-      aria-labelledby="contact-heading"
-    >
-      <div class="contact-intro">
-        <div>
-          <h2
-            id="contact-heading"
-            class="mt-2 text-4xl leading-[1.05] tracking-[-0.06em]"
-          >
-            Contact
-          </h2>
-        </div>
-        <div class="contact-links">
-          <span> Jan Härkönen </span>
-          <!--email_off-->
-          <a href={`mailto:${profile.email}`}>
-            <Mail size={16} aria-hidden="true" />
-            {profile.email}
-          </a>
-          <!--/email_off-->
-          <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
-            <Phone size={16} aria-hidden="true" />
-            {profile.phone}
-          </a>
-        </div>
-      </div>
-
-      <form
-        id="contact-form"
-        class="contact-form"
-        method="POST"
-        action="/api/contact_web"
+      <section
+        id="contact"
+        class="contact-footer"
+        aria-labelledby="contact-heading"
       >
-        <label class="contact-field">
-          <span>Name</span>
-          <input
-            type="text"
-            name="name"
-            autocomplete="name"
-            placeholder="Your name"
-            maxlength="100"
-            required
-          />
-        </label>
-        <label class="contact-field">
-          <span>Email</span>
-          <input
-            type="email"
-            name="email"
-            autocomplete="email"
-            placeholder="you@example.com"
-            maxlength="254"
-            required
-          />
-        </label>
-        <label class="contact-field">
-          <span>Message</span>
-          <textarea
-            name="message"
-            rows="6"
-            maxlength="5000"
-            placeholder="Hey Jan,
+        <div class="contact-intro">
+          <div>
+            <h2
+              id="contact-heading"
+              class="mt-2 text-4xl leading-[1.05] tracking-[-0.06em]"
+            >
+              Contact
+            </h2>
+          </div>
+          <div class="contact-links">
+            <span> Jan Härkönen </span>
+            <!--email_off-->
+            <a href={`mailto:${profile.email}`}>
+              <Mail size={16} aria-hidden="true" />
+              {profile.email}
+            </a>
+            <!--/email_off-->
+            <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>
+              <Phone size={16} aria-hidden="true" />
+              {profile.phone}
+            </a>
+          </div>
+        </div>
+
+        <form
+          id="contact-form"
+          class="contact-form"
+          method="POST"
+          action="/api/contact_web"
+        >
+          <label class="contact-field">
+            <span>Name</span>
+            <input
+              type="text"
+              name="name"
+              autocomplete="name"
+              placeholder="Your name"
+              maxlength="100"
+              required
+            />
+          </label>
+          <label class="contact-field">
+            <span>Email</span>
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              maxlength="254"
+              required
+            />
+          </label>
+          <label class="contact-field">
+            <span>Message</span>
+            <textarea
+              name="message"
+              rows="6"
+              maxlength="5000"
+              placeholder="Hey Jan,
 
 I'd like to chat about..."
-            required></textarea>
-        </label>
-        <div class="contact-form__hp" aria-hidden="true">
-          <label>
-            Leave this field empty
-            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+              required></textarea>
           </label>
-        </div>
-        <button
-          class="button primary transition-transform duration-150 hover:scale-105"
-          type="submit"
-        >
-          Send message
-        </button>
-        <p
-          id="contact-form-status"
-          class="contact-form-status"
-          aria-live="polite"
-        >
-        </p>
-      </form>
-    </section>
+          <div class="contact-form__hp" aria-hidden="true">
+            <label>
+              Leave this field empty
+              <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <button
+            class="button primary transition-transform duration-150 hover:scale-105"
+            type="submit"
+          >
+            Send message
+          </button>
+          <p
+            id="contact-form-status"
+            class="contact-form-status"
+            aria-live="polite"
+          >
+          </p>
+        </form>
+      </section>
+    </main>
 
     <aside class="terminal-invite" aria-label="SSH terminal">
       <div class="terminal-invite__prompt" aria-hidden="true">
