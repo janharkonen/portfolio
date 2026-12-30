@@ -9,6 +9,7 @@ export type Project = {
   year: string;
   description: string;
   tech: BrandedItemKey[];
+  kind: "client" | "personal" | "startup";
   featured: boolean;
 };
 
@@ -28,6 +29,7 @@ type ProjectEntry = Project & {
 export const projects: ProjectEntry[] = [
   {
     name: "LINJA",
+    kind: "startup",
     imageUrl: "/projects/linja-2026.webp",
     projectUrl: "https://linja.ai",
     year: "2026",
@@ -47,6 +49,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "HSL Live",
+    kind: "personal",
     imageUrl: "/projects/hsl-real-time-2026.webp",
     projectUrl: "https://hsl-live.pionblanc.fi",
     readMore: "/hsl-real-time",
@@ -57,6 +60,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Speed reader",
+    kind: "personal",
     imageUrl: "/projects/speed-reader-2026.webp",
     projectUrl: "https://speedread.pionblanc.fi",
     readMore: "/speed-reader",
@@ -68,6 +72,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Wedding site",
+    kind: "personal",
     imageUrl: "/projects/wedding-site-2026.webp",
     readMore: "/wedding-site",
     year: "2026",
@@ -78,6 +83,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "matkalla.kotimaassa.fi",
+    kind: "client",
     imageUrl: "/projects/kotimaassa-fi-2025-2026.webp",
     projectUrl: "https://matkalla.kotimaassa.fi",
     year: "2025–2026",
@@ -99,6 +105,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "TUI portfolio",
+    kind: "personal",
     imageUrl: "/projects/tui-portfolio-2026.webp",
     readMore: "/tui-portfolio",
     year: "2026",
@@ -109,6 +116,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Secure receipt share",
+    kind: "personal",
     imageUrl: "/projects/secure-receipt-share-2026.webp",
     projectUrl: "https://securereceiptshare.janharkonen.fi",
     readMore: "/secure-receipt-share",
@@ -126,6 +134,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Trip planner",
+    kind: "personal",
     imageUrl: "/projects/trip-planner-2025.webp",
     readMore: "/trip-planner",
     year: "2025",
@@ -136,6 +145,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "SyncSpace",
+    kind: "personal",
     version: "V2",
     imageUrl: "/projects/syncspace-2026.webp",
     projectUrl: "https://syncspace.janharkonen.fi",
@@ -158,6 +168,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Piggybank",
+    kind: "personal",
     imageUrl: "/projects/piggybank-2025.webp",
     githubUrl: "https://github.com/janharkonen/piggybank",
     year: "2025",
@@ -167,6 +178,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "ÉclairDB",
+    kind: "personal",
     imageUrl: "/projects/eclairdb-2025.webp",
     readMore: "/eclairdb",
     year: "2025",
@@ -177,6 +189,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "One source of truth",
+    kind: "personal",
     version: "Go",
     imageUrl: "/projects/one-source-of-truth-2025.webp",
     readMore: "/one-source-of-truth",
@@ -205,6 +218,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "cdx",
+    kind: "personal",
     imageUrl: "/projects/cdx-2025.webp",
     githubUrl: "https://github.com/janharkonen/cdx",
     readMore: "/cdx",
@@ -215,6 +229,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "PicAPI",
+    kind: "personal",
     imageUrl: "/projects/picapi-2025.webp",
     githubUrl: "https://github.com/janharkonen/picapi",
     readMore: "/picapi",
@@ -226,6 +241,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Progress tracker",
+    kind: "personal",
     version: "Web V2",
     imageUrl: "/projects/progress-tracker-2025.webp",
     readMore: "/progress-tracker",
@@ -255,6 +271,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Offer generator",
+    kind: "client",
     version: "V3",
     imageUrl: "/projects/offer-generator-2024-2025.webp",
     projectUrl: "https://uusi.tarjousgeneraattori.pionblanc.fi",
@@ -263,7 +280,7 @@ export const projects: ProjectEntry[] = [
     description:
       "Generate PDF offers from a searchable catalogue of over 100,000 products.",
     tech: ["REACT", "PYTHON", "POSTGRESQL", "DOCKER_1", "HETZNER"],
-    featured: false,
+    featured: true,
     otherVersions: [
       {
         version: "V2",
@@ -292,6 +309,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Portfolio site",
+    kind: "personal",
     version: "V3",
     year: "2026",
     imageUrl: "/projects/portfolio-site-2024-2026.webp",
@@ -321,6 +339,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Lens and mirror simulator",
+    kind: "personal",
     imageUrl: "/projects/lens-and-mirror-simulator-2015.webp",
     readMore: "/lens-mirror-simulator",
     year: "2015",
@@ -338,6 +357,7 @@ const cards: Project[] = projects.flatMap(
       ...details,
       name: `${name} (${version})`,
       readMore: project.readMore,
+      kind: project.kind,
       featured: false,
     })),
   ],

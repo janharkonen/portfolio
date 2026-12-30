@@ -296,7 +296,7 @@ import { profile } from "../../../../packages/app_data/profile";
         >
           {
             projectCards.map((project) => (
-              <article class="project-card">
+              <article class="project-card" hidden={!project.featured}>
                 <Image
                   src={project.imageUrl}
                   alt={`${project.name} preview`}
@@ -307,7 +307,9 @@ import { profile } from "../../../../packages/app_data/profile";
                 <div class="project-meta">
                   <span>{project.year}</span>
                   {project.featured && (
-                    <span class="project-badge">Featured</span>
+                    <span class="project-badge">
+                      {project.kind === "client" ? "Client work" : project.kind}
+                    </span>
                   )}
                 </div>
                 <h3>{project.name}</h3>
@@ -365,6 +367,18 @@ import { profile } from "../../../../packages/app_data/profile";
                 )}
               </article>
             ))
+          }
+          {
+            projectCards.some((project) => !project.featured) && (
+              <button
+                type="button"
+                class="button secondary max-w-fit place-self-center snap-start cursor-pointer transition-transform duration-150 hover:scale-105"
+                aria-controls="project-track"
+                data-show-all-projects
+              >
+                See all projects
+              </button>
+            )
           }
         </div>
       </section>
@@ -540,7 +554,7 @@ I'd like to chat about..."
   const previous = controls?.querySelector<HTMLButtonElement>("[data-prev]");
   const next = controls?.querySelector<HTMLButtonElement>("[data-next]");
 
-  if (track && controls && previous && next && track.children.length > 1) {
+  if (track && controls && previous && next) {
     const updateControls = () => {
       const end = track.scrollWidth - track.clientWidth;
       controls.hidden = end <= 1;
@@ -559,6 +573,27 @@ I'd like to chat about..."
           : Math.floor((track.scrollLeft + 1) / step);
       track.scrollTo({ left: (index + direction) * step });
     };
+
+    const showAll = track.querySelector<HTMLButtonElement>(
+      "[data-show-all-projects]",
+    );
+    showAll?.addEventListener("click", () => {
+      const hiddenCards = track.querySelectorAll<HTMLElement>(
+        ".project-card[hidden]",
+      );
+      hiddenCards.forEach((card) => {
+        card.hidden = false;
+      });
+      showAll.remove();
+      updateControls();
+
+      const first = hiddenCards[0];
+      if (first) {
+        first.tabIndex = -1;
+        first.focus({ preventScroll: true });
+        first.scrollIntoView({ block: "nearest", inline: "start" });
+      }
+    });
 
     previous.addEventListener("click", () => move(-1));
     next.addEventListener("click", () => move(1));

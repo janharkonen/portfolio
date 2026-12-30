@@ -295,7 +295,8 @@ html {
   gap: 14px;
 }
 
-.timeline-list[hidden] {
+.timeline-list[hidden],
+.project-card[hidden] {
   display: none;
 }
 
