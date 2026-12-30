@@ -17,10 +17,6 @@ Unit files and scripts live in [`deploy/pi/`](pi/).
 - **DNS:** Cloudflare A record `terminal.janharkonen.fi → <home public IP>`,
   **DNS only (grey cloud)**. Proxied records only carry HTTP. The home IP is
   dynamic; `cloudflare-ddns.timer` on the Pi rewrites the record every 5 min.
-- **Router (Buffalo AirStation, 192.168.11.1):** one port-translation rule,
-  WAN IP of the AirStation, TCP 22 → 192.168.11.4:22. Don't forward 2222.
-  The router has no NAT loopback: on the home LAN `terminal.janharkonen.fi`
-  is refused unless you go to 192.168.11.4 directly (see `~/.ssh/config`).
 - **Cloudflare Tunnel** `jan_raspberry_pi` (remotely managed, token in
   `/etc/cloudflared/token`): route `pi.janharkonen.fi → ssh://localhost:2222`.
 - **ufw on the Pi:** `22/tcp` from anywhere (TUI), `2222/tcp` from
