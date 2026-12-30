@@ -257,9 +257,17 @@ export const brandedItems = {
     displayName: "ChatGPT",
     logoUrl: "/logos/openai.svg",
   },
+  GPT_6_1_LUNA: {
+    displayName: "GPT-6.1-Luna",
+    logoUrl: "/logos/openai.svg",
+  },
   CLAUDE: {
     displayName: "Claude",
     logoUrl: "/logos/claude.svg",
+  },
+  JEV: {
+    displayName: "Jev",
+    logoUrl: "/logos/jev.svg",
   },
   V0: {
     displayName: "V0",
@@ -501,6 +509,10 @@ export const brandedItems = {
   CLERK: {
     displayName: "Clerk",
     logoUrl: "/logos/clerk.svg",
+  },
+  WORKOS: {
+    displayName: "WorkOS",
+    logoUrl: "/logos/workos.svg",
   },
   NEON_OLD: {
     displayName: "Neon",

@@ -22,6 +22,7 @@ export const experiences: Experience[] = [
       "REACT",
       "TANSTACK_ROUTER_2",
       "GRAPHQL",
+      "DRIZZLE",
       "NODEJS",
       "POSTGRESQL",
       "DOCKER_2",

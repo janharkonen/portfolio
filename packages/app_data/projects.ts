@@ -21,10 +21,9 @@ export const projects: Project[] = [
     description:
       "AI-powered tool for managing live music events. Includes artist, event and venue management as well as ticket sales.",
     tech: [
-      "TANSTACK_START_2",
       "REACT",
       "CONVEX",
-      "BETTERAUTH",
+      "CLERK",
       "RESEND",
       "RAILWAY",
       "STRIPE",
@@ -73,11 +72,14 @@ export const projects: Project[] = [
     tech: [
       "TANSTACK_START_2",
       "REACT",
-      "BUN",
+      "PNPM",
       "PYTHON",
       "POSTGRESQL",
-      "BETTERAUTH",
+      "WORKOS",
       "RAILWAY",
+      "OPEN_ROUTER",
+      "GPT_6_1_LUNA",
+      "JEV",
     ],
     featured: true,
   },
