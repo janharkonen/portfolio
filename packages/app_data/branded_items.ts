@@ -253,6 +253,10 @@ export const brandedItems = {
     displayName: "Cloudflare R2",
     logoUrl: "/logos/cloudflare.svg",
   },
+  TAILSCALE: {
+    displayName: "Tailscale",
+    logoUrl: "/logos/tailscale.svg",
+  },
   CHATGPT: {
     displayName: "ChatGPT",
     logoUrl: "/logos/openai.svg",
