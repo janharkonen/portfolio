@@ -122,7 +122,7 @@ export const projects: Project[] = [
   },
   {
     name: "SyncSpace",
-    imageUrl: "/projects/syncspace-2025.webp",
+    imageUrl: "/projects/syncspace-2026.webp",
     projectUrl: "https://syncspace.janharkonen.fi",
     readMore: "/syncspace",
     year: "2025",
