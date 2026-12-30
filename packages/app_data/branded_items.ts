@@ -114,7 +114,7 @@ export const brandedItems = {
   },
   VITE_OLD: {
     displayName: "Vite",
-    logoUrl: "/logos/vite.svg",
+    logoUrl: "/logos/vite_old.svg",
   },
   NODEJS_OLD: {
     displayName: "Node.js",
