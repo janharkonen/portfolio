@@ -24,6 +24,7 @@ export const projects: Project[] = [
       "REACT",
       "CONVEX",
       "CLERK",
+      "TANSTACK_ROUTER_2",
       "RESEND",
       "RAILWAY",
       "STRIPE",
@@ -128,7 +129,7 @@ export const projects: Project[] = [
     year: "2025",
     description:
       "Simple list+checkbox based tool for collaborative task management with real-time synchronization",
-    tech: ["NEXTJS", "CONVEX", "CLERK", "VERCEL"],
+    tech: ["REACT", "CONVEX","TANSTACK_ROUTER_2", "CLERK", "RAILWAY"],
     featured: true,
   },
   {

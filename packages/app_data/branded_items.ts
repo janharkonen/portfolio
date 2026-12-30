@@ -258,7 +258,7 @@ export const brandedItems = {
     logoUrl: "/logos/openai.svg",
   },
   GPT_6_1_LUNA: {
-    displayName: "GPT-6.1-Luna",
+    displayName: "GPT-6.1 Luna",
     logoUrl: "/logos/openai.svg",
   },
   CLAUDE: {
