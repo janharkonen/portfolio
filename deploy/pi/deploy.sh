@@ -16,7 +16,7 @@ fi
 
 cd "$ROOT"
 echo "==> exporting portfolio data"
-pnpm -s -F @portfolio/app_data build
+pnpm --silent -F @portfolio/app_data build
 cp packages/app_data/dist/data.json apps/tui/data/data.json
 git diff --quiet apps/tui/data/data.json || echo "    note: apps/tui/data/data.json changed; commit it"
 

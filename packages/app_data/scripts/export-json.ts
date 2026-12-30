@@ -59,7 +59,10 @@ const data = {
     period,
     description,
   })),
-  projects: projects.map(
+  projects: [
+    ...projects.filter((project) => project.featured),
+    ...projects.filter((project) => !project.featured),
+  ].map(
     ({ name, projectUrl, githubUrl, year, description, tech, featured }) => ({
       name,
       projectUrl,

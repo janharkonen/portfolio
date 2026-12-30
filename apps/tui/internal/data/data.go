@@ -34,6 +34,8 @@ type Education struct {
 
 type Project struct {
 	Name        string   `json:"name"`
+	ProjectURL  string   `json:"projectUrl"`
+	GitHubURL   string   `json:"githubUrl"`
 	Year        string   `json:"year"`
 	Description string   `json:"description"`
 	Tech        []string `json:"tech"`

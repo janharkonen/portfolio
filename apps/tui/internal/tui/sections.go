@@ -115,19 +115,54 @@ func renderEducation(d data.Data, s Styles, width int) string {
 	return b.String()
 }
 
+func orderedProjects(projects []data.Project) []data.Project {
+	ordered := make([]data.Project, 0, len(projects))
+	for _, p := range projects {
+		if p.Featured {
+			ordered = append(ordered, p)
+		}
+	}
+	for _, p := range projects {
+		if !p.Featured {
+			ordered = append(ordered, p)
+		}
+	}
+	return ordered
+}
+
+func projectLinks(s Styles, p data.Project) string {
+	var links []string
+	if p.ProjectURL != "" {
+		links = append(links, s.Link.Render(p.ProjectURL))
+	}
+	if p.GitHubURL != "" {
+		links = append(links, s.Link.Render(p.GitHubURL))
+	}
+	return strings.Join(links, "\n")
+}
+
 func renderProjects(d data.Data, s Styles, width int) string {
 	w := contentWidth(width)
+	projects := orderedProjects(d.Projects)
 	var b strings.Builder
-	b.WriteString(s.SectionTitle.Render(fmt.Sprintf("Featured projects (%d)", len(d.Projects))))
+	b.WriteString(s.SectionTitle.Render(fmt.Sprintf("Projects (%d)", len(projects))))
 	b.WriteString("\n")
-	for _, p := range d.Projects {
-		b.WriteString(card(s, w,
-			s.CardTitle.Render(p.Name)+s.Period.Render(" ("+p.Year+")"),
+	for _, p := range projects {
+		title := s.CardTitle.Render(p.Name) + s.Period.Render(" ("+p.Year+")")
+		if p.Featured {
+			title += s.Period.Render("  ·  featured")
+		}
+		parts := []string{
+			title,
 			"",
-			s.Text.Width(w-6).Render(p.Description),
+			s.Text.Width(w - 6).Render(p.Description),
 			"",
 			badgeRow(s, p.Tech, w-6),
-		))
+		}
+		if links := projectLinks(s, p); links != "" {
+			parts = append(parts, "", links)
+		}
+		b.WriteString(card(s, w, parts...))
 		b.WriteString("\n")
 	}
 	return b.String()

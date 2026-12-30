@@ -13,7 +13,6 @@
   },
   "coreStack": [
     "React",
-    "TypeScript",
     "Go",
     "Python",
     "Convex",
@@ -30,6 +29,7 @@
         "React",
         "TanStack Router",
         "GraphQL",
+        "Drizzle",
         "Node.js",
         "Postgres",
         "Docker",
@@ -127,14 +127,84 @@
       "year": "2026",
       "description": "AI-powered tool for managing live music events. Includes artist, event and venue management as well as ticket sales.",
       "tech": [
-        "TanStack Start",
         "React",
         "Convex",
-        "Better Auth",
+        "Clerk",
         "Resend",
         "Railway",
         "Stripe",
         "Supabase"
+      ],
+      "featured": true
+    },
+    {
+      "name": "matkalla.kotimaassa.fi",
+      "projectUrl": "https://matkalla.kotimaassa.fi",
+      "year": "2025–2026",
+      "description": "AI-powered search engine for Finnish travel destinations with customizable filters and sorting options using RAG-pipeline",
+      "tech": [
+        "TanStack Start",
+        "React",
+        "pnpm",
+        "Python",
+        "Postgres",
+        "WorkOS",
+        "Railway",
+        "OpenRouter",
+        "GPT-6.1-Luna",
+        "Jev"
+      ],
+      "featured": true
+    },
+    {
+      "name": "TUI portfolio",
+      "year": "2026",
+      "description": "Terminal twin of this portfolio site (ssh terminal.janharkonen.fi).",
+      "tech": [
+        "Go",
+        "Bubble Tea",
+        "Cloudflare Tunnels",
+        "Raspberry Pi"
+      ],
+      "featured": true
+    },
+    {
+      "name": "SyncSpace",
+      "projectUrl": "https://syncspace.janharkonen.fi",
+      "year": "2025",
+      "description": "Simple list+checkbox based tool for collaborative task management with real-time synchronization",
+      "tech": [
+        "Next.js",
+        "Convex",
+        "Clerk",
+        "Vercel"
+      ],
+      "featured": true
+    },
+    {
+      "name": "PicAPI",
+      "githubUrl": "https://github.com/janharkonen/picapi",
+      "year": "2025",
+      "description": "API for manipulating images directly from URL parameters + platform to save own pictures in the cloud",
+      "tech": [
+        "Vanilla JavaScript",
+        "Python",
+        "SQLite",
+        "Hetzner"
+      ],
+      "featured": true
+    },
+    {
+      "name": "Offer generator",
+      "projectUrl": "https://uusi.tarjousgeneraattori.pionblanc.fi",
+      "year": "2024–2025",
+      "description": "Product data synchronization and sales processes automation tool as a web app aimed at small businesses",
+      "tech": [
+        "React",
+        "Python",
+        "Postgres",
+        "Docker",
+        "Hetzner"
       ],
       "featured": true
     },
@@ -175,34 +245,6 @@
       "featured": false
     },
     {
-      "name": "matkalla.kotimaassa.fi",
-      "projectUrl": "https://matkalla.kotimaassa.fi",
-      "year": "2025–2026",
-      "description": "AI-powered search engine for Finnish travel destinations with customizable filters and sorting options using RAG-pipeline",
-      "tech": [
-        "TanStack Start",
-        "React",
-        "Bun",
-        "Python",
-        "Postgres",
-        "Better Auth",
-        "Railway"
-      ],
-      "featured": true
-    },
-    {
-      "name": "TUI portfolio",
-      "year": "2026",
-      "description": "Terminal twin of this portfolio site (ssh terminal.janharkonen.fi).",
-      "tech": [
-        "Go",
-        "Bubble Tea",
-        "Cloudflare Tunnels",
-        "Raspberry Pi"
-      ],
-      "featured": true
-    },
-    {
       "name": "Secure receipt share",
       "projectUrl": "https://securereceiptshare.janharkonen.fi",
       "year": "2026",
@@ -228,19 +270,6 @@
         "Vercel"
       ],
       "featured": false
-    },
-    {
-      "name": "SyncSpace",
-      "projectUrl": "https://syncspace.janharkonen.fi",
-      "year": "2025",
-      "description": "Simple list+checkbox based tool for collaborative task management with real-time synchronization",
-      "tech": [
-        "Next.js",
-        "Convex",
-        "Clerk",
-        "Vercel"
-      ],
-      "featured": true
     },
     {
       "name": "Piggybank",
@@ -293,19 +322,6 @@
       "featured": false
     },
     {
-      "name": "PicAPI",
-      "githubUrl": "https://github.com/janharkonen/picapi",
-      "year": "2025",
-      "description": "API for manipulating images directly from URL parameters + platform to save own pictures in the cloud",
-      "tech": [
-        "Vanilla JavaScript",
-        "Python",
-        "SQLite",
-        "Hetzner"
-      ],
-      "featured": true
-    },
-    {
       "name": "Progress tracker",
       "year": "2025",
       "description": "Web application to track the progress level of listed items for each user in real time using websockets",
@@ -318,20 +334,6 @@
         "Azure"
       ],
       "featured": false
-    },
-    {
-      "name": "Offer generator",
-      "projectUrl": "https://uusi.tarjousgeneraattori.pionblanc.fi",
-      "year": "2024–2025",
-      "description": "Product data synchronization and sales processes automation tool as a web app aimed at small businesses",
-      "tech": [
-        "React",
-        "Python",
-        "Postgres",
-        "Docker",
-        "Hetzner"
-      ],
-      "featured": true
     },
     {
       "name": "Portfolio site",
