@@ -14,10 +14,11 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     logo: { key: "TAITOUNITED", height: 120, width: 160 },
-    role: "Software Developer",
+    role: "Senior Full Stack Development Consultant",
     company: "Taito United Oy",
     period: "2025–present",
-    description: "Product data management software development",
+    description:
+      "**Project 1**: Product data management software development. Collaboration with a team of 5 developers, as well as designers and directly with the customer.\n\n**Project 2**: Developing web/mobile application for waste delivery management. Owned the entire tech stack end to end.",
     tech: [
       "REACT",
       "TANSTACK_ROUTER_2",
@@ -36,10 +37,11 @@ export const experiences: Experience[] = [
     company: "Pion Blanc Oy",
     period: "2024–2025",
     description:
-      "Helping small businesses navigate their massive product data pipelines and automating their sales processes",
+      "**Project 1**: Built a web app for helping small businesses navigate their massive product data pipelines and automating their sales processes. Owned the entire tech stack end to end (frontend, backend, database, auth, deployment, tests, DNS).\n\n**Project 2**: Built a web app for an AI-powered search/recommendation engine for Finnish travel destinations. Owned the entire tech stack end to end (frontend, backend, database, auth, deployment, tests, DNS, AI-inference, RAG).",
     tech: [
       "NEXTJS",
       "REACT",
+      "CONVEX",
       "PYTHON",
       "GOLANG",
       "POSTGRESQL",

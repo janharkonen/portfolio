@@ -194,7 +194,13 @@ const orderedProjects = [
                     <span>{job.period}</span>
                   </div>
                   <p class="organization">{job.company}</p>
-                  <p>{job.description}</p>
+                  <p class="whitespace-pre-line">
+                    {job.description
+                      .split(/\*\*([^*\n]+)\*\*/g)
+                      .map((part, i) =>
+                        i % 2 ? <strong>{part}</strong> : part,
+                      )}
+                  </p>
                   <div class="tech-row">
                     {job.tech.map((tech) => (
                       <Logo skill={tech} />

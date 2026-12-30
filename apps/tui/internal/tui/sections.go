@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
@@ -79,17 +80,22 @@ func renderStack(d data.Data, s Styles, width int) string {
 	return b.String()
 }
 
+var boldText = regexp.MustCompile(`\*\*[^*\n]+\*\*`)
+
 func renderExperience(d data.Data, s Styles, width int) string {
 	w := contentWidth(width)
 	var b strings.Builder
 	b.WriteString(s.SectionTitle.Render("Work experience"))
 	b.WriteString("\n")
 	for _, e := range d.Experience {
+		description := boldText.ReplaceAllStringFunc(e.Description, func(match string) string {
+			return s.Text.Bold(true).Render(match[2 : len(match)-2])
+		})
 		b.WriteString(card(s, w,
 			s.CardTitle.Render(e.Role)+s.Subtle.Render(" @ ")+s.CardCompany.Render(e.Company),
 			s.Period.Render(e.Period),
 			"",
-			s.Text.Width(w-6).Render(e.Description),
+			s.Text.Width(w-6).Render(description),
 			"",
 			badgeRow(s, e.Tech, w-6),
 		))
