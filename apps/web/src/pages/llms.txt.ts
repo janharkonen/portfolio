@@ -4,9 +4,6 @@ import { coreStack } from "../../../../packages/app_data/core_stack";
 import { profile } from "../../../../packages/app_data/profile";
 import { projects } from "../../../../packages/app_data/projects";
 
-/** Deprecated case study — omit from the LLM index (matches sitemap noindex). */
-const EXCLUDED_READ_MORE = new Set(["/progress-tracker-old"]);
-
 /**
  * Short summary for the blockquote (first sentence of profile.line).
  * e.g. "Web apps and AI"
@@ -65,11 +62,6 @@ export const GET: APIRoute = ({ site }) => {
     ? profile.cv
     : `${origin}${profile.cv.startsWith("/") ? "" : "/"}${profile.cv}`;
 
-  const activeProjects = projects.filter(
-    (project) =>
-      !project.readMore || !EXCLUDED_READ_MORE.has(project.readMore),
-  );
-
   const body = `# ${profile.name}
 
 > ${profile.role} in ${homeLocation}. ${summary}. Core stack: ${coreStackNames}.
@@ -86,7 +78,7 @@ Personal portfolio at ${origin}. Focus areas include ${focusAreas}.
 
 ## Projects
 
-${activeProjects.map((project) => projectLine(project, origin)).join("\n")}
+${projects.map((project) => projectLine(project, origin)).join("\n")}
 `;
 
   return new Response(body, {

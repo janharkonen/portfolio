@@ -10,6 +10,9 @@ export default defineConfig({
   adapter: node({ mode: "standalone" }),
   integrations: [mdx()],
   site: "https://janharkonen.fi",
+  redirects: {
+    "/progress-tracker-old": "/progress-tracker",
+  },
   security: {
     // Trust Railway/Cloudflare forwarded headers so Origin (https)
     // matches Astro's request URL. Without this, form POSTs get 403.

@@ -12,7 +12,20 @@ export type Project = {
   featured: boolean;
 };
 
-export const projects: Project[] = [
+type ProjectVersion = Pick<
+  Project,
+  "year" | "description" | "tech" | "imageUrl"
+> & {
+  version: string;
+};
+
+// Each detail page has one primary project for metadata and live links.
+type ProjectEntry = Project & {
+  version?: string;
+  otherVersions?: ProjectVersion[];
+};
+
+export const projects: ProjectEntry[] = [
   {
     name: "LINJA",
     imageUrl: "/projects/linja-2026.webp",
@@ -123,14 +136,25 @@ export const projects: Project[] = [
   },
   {
     name: "SyncSpace",
+    version: "V2",
     imageUrl: "/projects/syncspace-2026.webp",
     projectUrl: "https://syncspace.janharkonen.fi",
     readMore: "/syncspace",
-    year: "2025",
+    year: "2026",
     description:
-      "Simple list+checkbox based tool for collaborative task management with real-time synchronization",
-    tech: ["REACT", "CONVEX","TANSTACK_ROUTER_2", "CLERK", "RAILWAY"],
+      "Organize shared checklists into pages and workspaces, with changes synced in real time.",
+    tech: ["REACT", "CONVEX", "TANSTACK_ROUTER_2", "CLERK", "RAILWAY"],
     featured: true,
+    otherVersions: [
+      {
+        version: "V1",
+        imageUrl: "/projects/syncspace-2025.webp",
+        year: "2025",
+        description:
+          "A shared checklist that updates for everyone as tasks are added or checked off.",
+        tech: ["NEXTJS", "CONVEX", "CLERK", "VERCEL"],
+      },
+    ],
   },
   {
     name: "Piggybank",
@@ -153,13 +177,31 @@ export const projects: Project[] = [
   },
   {
     name: "One source of truth",
+    version: "Go",
     imageUrl: "/projects/one-source-of-truth-2025.webp",
     readMore: "/one-source-of-truth",
     year: "2025",
     description:
-      "A tool to search and filter a vast array of products blazingly fast",
-    tech: ["NEXTJS", "GOLANG", "REDIS", "LUA", "DOCKER_1", "HETZNER"],
+      "Search over 100,000 products with an in-memory Go map indexed by supplier.",
+    tech: ["NEXTJS", "GOLANG", "GIN", "DOCKER_1", "HETZNER"],
     featured: false,
+    otherVersions: [
+      {
+        version: "Redis",
+        imageUrl: "/projects/one-source-of-truth-2025.webp",
+        year: "2025",
+        description:
+          "Search over 100,000 products with RediSearch indexes on every product field.",
+        tech: [
+          "NEXTJS",
+          "REDIS",
+          "REDISEARCH",
+          "REDISJSON",
+          "DOCKER_1",
+          "HETZNER",
+        ],
+      },
+    ],
   },
   {
     name: "cdx",
@@ -184,42 +226,98 @@ export const projects: Project[] = [
   },
   {
     name: "Progress tracker",
+    version: "Web V2",
     imageUrl: "/projects/progress-tracker-2025.webp",
     readMore: "/progress-tracker",
     year: "2025",
     description:
-      "Web application to track the progress level of listed items for each user in real time using websockets",
+      "Track how well each ensemble member knows each song, with live updates over WebSockets.",
     tech: ["SVELTE", "BUN", "REDIS", "DOCKER_1", "GITHUBACTIONS", "AZURE"],
     featured: false,
+    otherVersions: [
+      {
+        version: "Web V1",
+        imageUrl: "/projects/progress-tracker-web-v1.webp",
+        year: "2025",
+        description:
+          "The first shared song tracker, with a Node.js WebSocket server and Redis on AWS.",
+        tech: ["SVELTE", "NODEJS_OLD", "REDIS", "DOCKER_1", "AWS"],
+      },
+      {
+        version: "Android",
+        imageUrl: "/projects/progress-tracker-2021.webp",
+        year: "2021",
+        description:
+          "A personal Android app I used to color-code my progress while memorizing 40 songs.",
+        tech: ["JAVA", "ANDROIDSTUDIO"],
+      },
+    ],
   },
   {
     name: "Offer generator",
+    version: "V3",
     imageUrl: "/projects/offer-generator-2024-2025.webp",
     projectUrl: "https://uusi.tarjousgeneraattori.pionblanc.fi",
     readMore: "/offer-generator",
     year: "2024–2025",
     description:
-      "Product data synchronization and sales processes automation tool as a web app aimed at small businesses",
+      "Generate PDF offers from a searchable catalogue of over 100,000 products.",
     tech: ["REACT", "PYTHON", "POSTGRESQL", "DOCKER_1", "HETZNER"],
-    featured: true,
+    featured: false,
+    otherVersions: [
+      {
+        version: "V2",
+        imageUrl: "/projects/offer-generator-v2.webp",
+        year: "2024",
+        description:
+          "The first web version moved offer creation into the browser with React and a Flask API.",
+        tech: [
+          "REACT",
+          "REDUX",
+          "PYTHON",
+          "FLASK_OLD",
+          "MSSQLSERVER",
+          "VERCEL",
+        ],
+      },
+      {
+        version: "V1",
+        imageUrl: "/projects/offer-generator-v1.webp",
+        year: "2024",
+        description:
+          "A Python desktop prototype for creating offers from product data in CSV files and later SQL Server.",
+        tech: ["PYTHON", "PANDAS", "TKINTER", "MSSQLSERVER"],
+      },
+    ],
   },
   {
     name: "Portfolio site",
-    year: "2024–2026",
+    version: "V3",
+    year: "2026",
     imageUrl: "/projects/portfolio-site-2024-2026.webp",
     readMore: "/portfolio-site",
-    description: "This very website. A personal full stack developer portfolio",
+    description:
+      "This site, built with Astro to showcase my work, education and projects.",
     tech: ["ASTRO", "TAILWIND", "RAILWAY"],
     featured: false,
-  },
-  {
-    name: "Progress tracker (old version)",
-    imageUrl: "/projects/progress-tracker-2021.webp",
-    readMore: "/progress-tracker-old",
-    year: "2021",
-    description: "Mobile application progress tracker",
-    tech: ["JAVA"],
-    featured: false,
+    otherVersions: [
+      {
+        version: "V2",
+        imageUrl: "/images/portfolio-site-v1.png",
+        year: "2025",
+        description:
+          "A Next.js rebuild of my portfolio with a light and dark theme.",
+        tech: ["NEXTJS", "REACT", "TAILWIND", "SHADCN", "VERCEL"],
+      },
+      {
+        version: "V1",
+        imageUrl: "/projects/portfolio-site-v1.webp",
+        year: "2024",
+        description:
+          "My first developer portfolio, built with React and Vite and deployed on Vercel.",
+        tech: ["REACT", "VITE_OLD", "TAILWIND", "SHADCN", "VERCEL"],
+      },
+    ],
   },
   {
     name: "Lens and mirror simulator",
@@ -231,6 +329,25 @@ export const projects: Project[] = [
     tech: ["PYTHON"],
     featured: false,
   },
+];
+
+const cards: Project[] = projects.flatMap(
+  ({ name, version, otherVersions = [], ...project }) => [
+    { ...project, name: version ? `${name} (${version})` : name },
+    ...otherVersions.map(({ version, ...details }) => ({
+      ...details,
+      name: `${name} (${version})`,
+      readMore: project.readMore,
+      featured: false,
+    })),
+  ],
+);
+
+export const projectCards = [
+  ...cards.filter((card) => card.featured),
+  ...cards
+    .filter((card) => !card.featured)
+    .sort((a, b) => b.year.localeCompare(a.year)),
 ];
 
 export default projects;

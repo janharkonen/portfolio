@@ -1,20 +1,22 @@
 ---
 layout: ../layouts/ProjectDetailLayout.astro
 title: "Progress tracker — Jan Härkönen"
-description: "Progress Tracker is a real-time web app for tracking song-learning progress with color-coded stages, websockets, and Redis for an ensemble."
+description: "Progress Tracker started as a personal Android app and grew into a real-time web app for tracking song-learning progress across an ensemble."
 ---
 
 import Logo from "../components/Logo.astro";
 
-**2025**
+**2021 · 2025**
 
 # Progress tracker
 
-![Progress tracker](/projects/progress-tracker-2025.webp)
+![Progress tracker web app](/projects/progress-tracker-2025.webp)
 
-## Overview (V2)
+## Web V2 (2025)
 
-Progress Tracker is a continuation of my 2021 mobile app. As a dedicated musician, I created it to help me track my progress in learning 40 songs by heart for our music ensemble. The app allows me to easily monitor my progress by color-coding each item in a scrollable list. This time it is not only for personal use but also for 3 other members of our ensemble. I also had an ulterior motive to make a simple project using new technologies. This is my first time using Svelte, Redis and AWS. I also wanted the data to update ultra-fast. That's why I used a websocket and Redis as an in-memory database
+I built the web app so the four members of our ensemble could see how well each of us knew every song. We kept the color-coded list from my Android app and added a column for each musician. When someone changes a color, everyone sees the update in real time.
+
+For the second web version, I moved the WebSocket server to Bun, kept Redis as the in-memory database and automated deployments to an Azure VM.
 
 ## Key Features
 
@@ -64,9 +66,11 @@ Progress Tracker is a continuation of my 2021 mobile app. As a dedicated musicia
 - Caddy
 - Watchtower
 
-## Overview (V1)
+## Web V1 (2025)
 
-This was an older version of the app. It was built much simpler and without a proper CI/CD pipeline.
+![Progress tracker Web V1 showing each musician’s progress by song](/projects/progress-tracker-web-v1.webp)
+
+The first web version was my introduction to Svelte, Redis and AWS. A Node.js WebSocket server kept the list in sync. I deployed it on EC2 without a CI/CD pipeline.
 
 ## Tech stack
 
@@ -108,3 +112,29 @@ This was an older version of the app. It was built much simpler and without a pr
 - Redis
 - AWS EC2
 - Websocket technology
+
+## Android (2021)
+
+![Progress tracker on Android](/projects/progress-tracker-2021.webp)
+
+I built the original Android app for myself when I needed to learn 40 songs by heart for our ensemble. I could scroll through the list and tap a song to change its color as I learned it.
+
+## Key Features
+
+- Minimalist and intuitive user interface
+- Color-coded progress stages for easy tracking
+- Interactive item color change on click
+
+## Tech stack
+
+- Programming language:
+  <Logo skill="JAVA" />
+- IDE:
+  <Logo skill="ANDROIDSTUDIO" />
+- Version control:
+  <Logo skill="GIT" />
+
+## What I learned
+
+- Mobile development
+- Android Studio

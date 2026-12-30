@@ -169,15 +169,16 @@
       "featured": true
     },
     {
-      "name": "SyncSpace",
+      "name": "SyncSpace (V2)",
       "projectUrl": "https://syncspace.janharkonen.fi",
-      "year": "2025",
-      "description": "Simple list+checkbox based tool for collaborative task management with real-time synchronization",
+      "year": "2026",
+      "description": "Organize shared checklists into pages and workspaces, with changes synced in real time.",
       "tech": [
-        "Next.js",
+        "React",
         "Convex",
+        "TanStack Router",
         "Clerk",
-        "Vercel"
+        "Railway"
       ],
       "featured": true
     },
@@ -195,10 +196,10 @@
       "featured": true
     },
     {
-      "name": "Offer generator",
+      "name": "Offer generator (V3)",
       "projectUrl": "https://uusi.tarjousgeneraattori.pionblanc.fi",
       "year": "2024–2025",
-      "description": "Product data synchronization and sales processes automation tool as a web app aimed at small businesses",
+      "description": "Generate PDF offers from a searchable catalogue of over 100,000 products.",
       "tech": [
         "React",
         "Python",
@@ -260,6 +261,17 @@
       "featured": false
     },
     {
+      "name": "Portfolio site (V3)",
+      "year": "2026",
+      "description": "This site, built with Astro to showcase my work, education and projects.",
+      "tech": [
+        "Astro",
+        "Tailwind CSS",
+        "Railway"
+      ],
+      "featured": false
+    },
+    {
       "name": "Trip planner",
       "year": "2025",
       "description": "Website for travel details of a 3-day trip for 60 people. Time-table, relevant links and FAQ.",
@@ -267,6 +279,18 @@
         "Next.js",
         "Bun",
         "Convex",
+        "Vercel"
+      ],
+      "featured": false
+    },
+    {
+      "name": "SyncSpace (V1)",
+      "year": "2025",
+      "description": "A shared checklist that updates for everyone as tasks are added or checked off.",
+      "tech": [
+        "Next.js",
+        "Convex",
+        "Clerk",
         "Vercel"
       ],
       "featured": false
@@ -298,14 +322,27 @@
       "featured": false
     },
     {
-      "name": "One source of truth",
+      "name": "One source of truth (Go)",
       "year": "2025",
-      "description": "A tool to search and filter a vast array of products blazingly fast",
+      "description": "Search over 100,000 products with an in-memory Go map indexed by supplier.",
       "tech": [
         "Next.js",
         "Go",
+        "Gin",
+        "Docker",
+        "Hetzner"
+      ],
+      "featured": false
+    },
+    {
+      "name": "One source of truth (Redis)",
+      "year": "2025",
+      "description": "Search over 100,000 products with RediSearch indexes on every product field.",
+      "tech": [
+        "Next.js",
         "Redis",
-        "Lua",
+        "RediSearch",
+        "RedisJSON",
         "Docker",
         "Hetzner"
       ],
@@ -322,9 +359,9 @@
       "featured": false
     },
     {
-      "name": "Progress tracker",
+      "name": "Progress tracker (Web V2)",
       "year": "2025",
-      "description": "Web application to track the progress level of listed items for each user in real time using websockets",
+      "description": "Track how well each ensemble member knows each song, with live updates over WebSockets.",
       "tech": [
         "Svelte",
         "Bun",
@@ -336,22 +373,77 @@
       "featured": false
     },
     {
-      "name": "Portfolio site",
-      "year": "2024–2026",
-      "description": "This very website. A personal full stack developer portfolio",
+      "name": "Progress tracker (Web V1)",
+      "year": "2025",
+      "description": "The first shared song tracker, with a Node.js WebSocket server and Redis on AWS.",
       "tech": [
-        "Astro",
-        "Tailwind CSS",
-        "Railway"
+        "Svelte",
+        "Node.js",
+        "Redis",
+        "Docker",
+        "AWS"
       ],
       "featured": false
     },
     {
-      "name": "Progress tracker (old version)",
-      "year": "2021",
-      "description": "Mobile application progress tracker",
+      "name": "Portfolio site (V2)",
+      "year": "2025",
+      "description": "A Next.js rebuild of my portfolio with a light and dark theme.",
       "tech": [
-        "Java"
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Vercel"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Offer generator (V2)",
+      "year": "2024",
+      "description": "The first web version moved offer creation into the browser with React and a Flask API.",
+      "tech": [
+        "React",
+        "Redux",
+        "Python",
+        "Flask",
+        "Microsoft SQL Server",
+        "Vercel"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Offer generator (V1)",
+      "year": "2024",
+      "description": "A Python desktop prototype for creating offers from product data in CSV files and later SQL Server.",
+      "tech": [
+        "Python",
+        "Pandas",
+        "Tkinter",
+        "Microsoft SQL Server"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Portfolio site (V1)",
+      "year": "2024",
+      "description": "My first developer portfolio, built with React and Vite and deployed on Vercel.",
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Vercel"
+      ],
+      "featured": false
+    },
+    {
+      "name": "Progress tracker (Android)",
+      "year": "2021",
+      "description": "A personal Android app I used to color-code my progress while memorizing 40 songs.",
+      "tech": [
+        "Java",
+        "Android Studio"
       ],
       "featured": false
     },

@@ -16,13 +16,8 @@ import { brandedItems } from "../../../../packages/app_data/branded_items";
 import { coreStack } from "../../../../packages/app_data/core_stack";
 import { educations } from "../../../../packages/app_data/education";
 import { experiences } from "../../../../packages/app_data/experience";
-import { projects } from "../../../../packages/app_data/projects";
+import { projectCards } from "../../../../packages/app_data/projects";
 import { profile } from "../../../../packages/app_data/profile";
-
-const orderedProjects = [
-  ...projects.filter((project) => project.featured),
-  ...projects.filter((project) => !project.featured),
-];
 ---
 
 <Layout bodyClass="portfolio-home">
@@ -300,7 +295,7 @@ const orderedProjects = [
           tabindex="0"
         >
           {
-            orderedProjects.map((project) => (
+            projectCards.map((project) => (
               <article class="project-card">
                 <Image
                   src={project.imageUrl}

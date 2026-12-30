@@ -10,7 +10,7 @@ import { coreStack } from "../core_stack";
 import { educations } from "../education";
 import { experiences } from "../experience";
 import { profile } from "../profile";
-import { projects } from "../projects";
+import { projectCards } from "../projects";
 
 const SITE = "https://janharkonen.fi";
 
@@ -59,10 +59,7 @@ const data = {
     period,
     description,
   })),
-  projects: [
-    ...projects.filter((project) => project.featured),
-    ...projects.filter((project) => !project.featured),
-  ].map(
+  projects: projectCards.map(
     ({ name, projectUrl, githubUrl, year, description, tech, featured }) => ({
       name,
       projectUrl,
