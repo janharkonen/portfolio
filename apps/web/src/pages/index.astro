@@ -253,6 +253,18 @@ import { profile } from "../../../../packages/app_data/profile";
         </div>
       </section>
 
+      <!-- Without JS, show every project and hide the reveal button. -->
+      <noscript>
+        <style>
+          .project-card[hidden] {
+            display: flex;
+          }
+          [data-show-all-projects] {
+            display: none;
+          }
+        </style>
+      </noscript>
+
       <!-- Projects -->
       <section
         id="projects"
