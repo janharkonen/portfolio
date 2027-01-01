@@ -87,26 +87,26 @@ import { profile } from "../../../../packages/app_data/profile";
             I'm most comfortable with
           </h2>
         </div>
-        <div class="flex flex-wrap gap-x-12 pt-4 justify-center">
+        <ul role="list" class="flex flex-wrap gap-x-12 pt-4 justify-center">
           {
             coreStack.map((skill) => {
               const item = brandedItems[skill];
 
               return (
-                <div class="grid min-h-36 content-center justify-items-center gap-3.5  text-[var(--muted)] text-md font-extrabold text-center">
+                <li class="grid min-h-36 content-center justify-items-center gap-3.5  text-[var(--muted)] text-md font-extrabold text-center">
                   <Image
                     src={item.logoUrl}
-                    alt={item.displayName}
+                    alt=""
                     width={52}
                     height={52}
                     class="stack-logo"
                   />
                   <span>{item.displayName}</span>
-                </div>
+                </li>
               );
             })
           }
-        </div>
+        </ul>
       </section>
 
       <!-- Work and education -->
